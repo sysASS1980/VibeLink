@@ -1,0 +1,45 @@
+# VibeLink — автоматическая публикация демо в GitHub Pages.
+# Скопируйте этот файл в .github/workflows/deploy-pages.yml (в репозитории GitHub имя начинается с точки).
+# Что делает: при каждом push в main собирает статический снимок из vibelink-app/ в dist-demo/ и выкладывает его
+# на GitHub Pages. Живой сервер с базой данных на Pages не работает — для него смотрите README (Railway/Render).
+name: Deploy VibeLink demo to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build static demo
+        run: |
+          if [ -d vibelink-app ]; then node vibelink-app/demo/build-demo.cjs dist-demo; else node demo/build-demo.cjs dist-demo; fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-demo
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
