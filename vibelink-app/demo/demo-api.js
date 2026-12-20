@@ -7,7 +7,7 @@
   "use strict";
 
   var KEY = "vibelink.demo.v2";
-  var VERSION = 2;
+  var VERSION = 3;
   var store = null;
 
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
@@ -21,11 +21,11 @@
       nextId: 100,
       currentUserId: null,
       users: [
-        { id: 1, name: "Егор Лебедев", email: "egor@vibelink.ru", password: "vibelink", avatar: "owner-avatar.jpg", city: "Самара", bio: "Создатель VibeLink. Делаю соцсеть для друзей.", createdAt: T - 5 * D, lastSeen: T, online: true, notifsSeenAt: T - D, active: true },
-        { id: 2, name: "Марина Ковалёва", email: "marina@vibelink.ru", password: "secret1", avatar: null, city: "Самара", bio: "Фотографирую город и собираю плейлисты.", createdAt: T - 4 * D, lastSeen: T, online: true, notifsSeenAt: 0, active: true },
-        { id: 3, name: "Дмитрий Егоров", email: "dmitry@vibelink.ru", password: "secret1", avatar: null, city: "Тольятти", bio: "Пишу код и играю в шахматы.", createdAt: T - 3 * D, lastSeen: T, online: true, notifsSeenAt: 0, active: true },
-        { id: 4, name: "Анна Крылова", email: "anna@vibelink.ru", password: "secret1", avatar: null, city: "Самара", bio: "Рисую по вечерам.", createdAt: T - 2 * D, lastSeen: T - 2 * H, online: false, notifsSeenAt: 0, active: false },
-        { id: 5, name: "Никита Соколов", email: "nikita@vibelink.ru", password: "secret1", avatar: null, city: "Самара", bio: "Синтезаторы и подкасты.", createdAt: T - 1 * D, lastSeen: T, online: true, notifsSeenAt: 0, active: true }
+        { id: 1, name: "Егор Лебедев", email: "egor@vibelink.ru", password: "vibelink", avatar: "owner-avatar.jpg", city: "Самара", relationship: "", bio: "Создатель VibeLink. Делаю соцсеть для друзей.", createdAt: T - 5 * D, lastSeen: T, online: true, notifsSeenAt: T - D, active: true },
+        { id: 2, name: "Марина Ковалёва", email: "marina@vibelink.ru", password: "secret1", avatar: null, city: "Самара", relationship: "taken", bio: "Фотографирую город и собираю плейлисты.", createdAt: T - 4 * D, lastSeen: T, online: true, notifsSeenAt: 0, active: true },
+        { id: 3, name: "Дмитрий Егоров", email: "dmitry@vibelink.ru", password: "secret1", avatar: null, city: "Тольятти", relationship: "interested", bio: "Пишу код и играю в шахматы.", createdAt: T - 3 * D, lastSeen: T, online: true, notifsSeenAt: 0, active: true },
+        { id: 4, name: "Анна Крылова", email: "anna@vibelink.ru", password: "secret1", avatar: null, city: "Самара", relationship: "", bio: "Рисую по вечерам.", createdAt: T - 2 * D, lastSeen: T - 2 * H, online: false, notifsSeenAt: 0, active: false },
+        { id: 5, name: "Никита Соколов", email: "nikita@vibelink.ru", password: "secret1", avatar: null, city: "Самара", relationship: "not_interested", bio: "Синтезаторы и подкасты.", createdAt: T - 1 * D, lastSeen: T, online: true, notifsSeenAt: 0, active: true }
       ],
       friendships: [
         { id: 1, requesterId: 1, addresseeId: 2, status: "accepted", createdAt: T - 3 * D, updatedAt: T - 3 * D },
@@ -77,7 +77,7 @@
 
   function pub(u, opts) {
     opts = opts || {};
-    var o = { id: u.id, name: u.name, avatar: u.avatar || null, city: u.city || "", online: !!u.online, lastSeen: u.lastSeen || 0, createdAt: u.createdAt || 0 };
+    var o = { id: u.id, name: u.name, avatar: u.avatar || null, city: u.city || "", relationship: u.relationship || "", online: !!u.online, lastSeen: u.lastSeen || 0, createdAt: u.createdAt || 0 };
     if (opts.self) { o.email = u.email; o.bio = u.bio || ""; }
     if (opts.bio) o.bio = u.bio || "";
     return o;
@@ -232,7 +232,7 @@
       if (password.length < 6) return err(400, "Пароль должен быть не короче 6 символов.");
       if (store.users.some(function (u) { return u.email === email; })) return err(409, "Этот email уже зарегистрирован. Войдите или укажите другой.");
       var T = Date.now();
-      var nu = { id: store.nextId++, name: name, email: email, password: password, avatar: null, city: "", bio: "", createdAt: T, lastSeen: T, online: true, notifsSeenAt: 0, active: true };
+      var nu = { id: store.nextId++, name: name, email: email, password: password, avatar: null, city: "", relationship: "", bio: "", createdAt: T, lastSeen: T, online: true, notifsSeenAt: 0, active: true };
       store.users.push(nu);
       store.currentUserId = nu.id;
       save();
@@ -277,6 +277,11 @@
         var ct = String(body.city || "").replace(/\s+/g, " ").trim();
         if (ct.length > 60) return err(400, "Город — максимум 60 символов.");
         meUser.city = ct;
+      }
+      if ("relationship" in body) {
+        var relv = String(body.relationship == null ? "" : body.relationship).trim().toLowerCase();
+        if (["", "interested", "not_interested", "taken"].indexOf(relv) < 0) return err(400, "Неизвестный статус отношений. Допустимо: не указан, интересуюсь, не интересуюсь, есть пара.");
+        meUser.relationship = relv;
       }
       if ("bio" in body) {
         var bio = String(body.bio || "").trim();
