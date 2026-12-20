@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS users (
   avatar TEXT,
   city TEXT NOT NULL DEFAULT '',
   bio TEXT NOT NULL DEFAULT '',
+  relationship TEXT NOT NULL DEFAULT '',
   created_at INTEGER NOT NULL,
   last_seen INTEGER NOT NULL,
   notifs_seen_at INTEGER NOT NULL DEFAULT 0
@@ -107,6 +108,12 @@ CREATE INDEX IF NOT EXISTS idx_messages_from ON messages(from_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_messages_to ON messages(to_id, read_at);
 `);
 
+// Миграция для баз, созданных до появления статуса отношений.
+(function migrateRelationship() {
+  const cols = db.prepare('PRAGMA table_info(users)').all().map(function (c) { return c.name; });
+  if (cols.indexOf('relationship') < 0) db.exec("ALTER TABLE users ADD COLUMN relationship TEXT NOT NULL DEFAULT '';");
+})();
+
 /* ============================== утилиты ============================== */
 
 class HttpError extends Error {
@@ -159,6 +166,7 @@ function publicUser(row, opts) {
     name: row.name,
     avatar: row.avatar || null,
     city: row.city || '',
+    relationship: row.relationship || '',
     online: t - Number(row.last_seen || 0) < ONLINE_WINDOW_MS,
     lastSeen: Number(row.last_seen || 0)
   };
@@ -209,6 +217,14 @@ function validateText(value, field, min, max) {
   const v = String(value == null ? '' : value).replace(/\r\n/g, '\n').trim();
   if (v.length < min) throw new HttpError(400, min <= 1 ? 'Поле «' + field + '» не может быть пустым.' : 'Поле «' + field + '» слишком короткое.');
   if (v.length > max) throw new HttpError(400, 'Поле «' + field + '» слишком длинное — максимум ' + max + ' символов.');
+  return v;
+}
+
+// Статус отношений: пусто — не указан; interested — «Интересуюсь»; not_interested — «Не интересуюсь»; taken — «Есть пара».
+const RELATIONSHIP_VALUES = ['', 'interested', 'not_interested', 'taken'];
+function validateRelationship(value) {
+  const v = String(value == null ? '' : value).trim().toLowerCase();
+  if (RELATIONSHIP_VALUES.indexOf(v) < 0) throw new HttpError(400, 'Неизвестный статус отношений. Допустимо: не указан, интересуюсь, не интересуюсь, есть пара.');
   return v;
 }
 
@@ -282,16 +298,16 @@ function listFriends(meId) {
   const incoming = [];
   const outgoing = [];
   const rows = db.prepare(
-    "SELECT f.*, u.id AS uid, u.name, u.avatar, u.city, u.last_seen FROM friendships f JOIN users u ON u.id = CASE WHEN f.requester_id = ? THEN f.addressee_id ELSE f.requester_id END WHERE f.requester_id = ? OR f.addressee_id = ? ORDER BY f.updated_at DESC"
+    "SELECT f.*, u.id AS uid, u.name, u.avatar, u.city, u.relationship, u.last_seen FROM friendships f JOIN users u ON u.id = CASE WHEN f.requester_id = ? THEN f.addressee_id ELSE f.requester_id END WHERE f.requester_id = ? OR f.addressee_id = ? ORDER BY f.updated_at DESC"
   ).all(meId, meId, meId);
   rows.forEach(function (r) {
-    const u = publicUser({ id: r.uid, name: r.name, avatar: r.avatar, city: r.city, last_seen: r.last_seen });
+    const u = publicUser({ id: r.uid, name: r.name, avatar: r.avatar, city: r.city, relationship: r.relationship, last_seen: r.last_seen });
     if (r.status === 'accepted') friends.push(u);
     else if (Number(r.requester_id) === meId) outgoing.push(Object.assign(u, { requestedAt: Number(r.created_at) }));
     else incoming.push(Object.assign(u, { requestedAt: Number(r.created_at) }));
   });
   const related = new Set(rows.map(function (r) { return Number(r.uid); }));
-  const all = db.prepare('SELECT id, name, avatar, city, last_seen FROM users WHERE id != ? ORDER BY created_at DESC').all(meId);
+  const all = db.prepare('SELECT id, name, avatar, city, relationship, last_seen FROM users WHERE id != ? ORDER BY created_at DESC').all(meId);
   const suggestions = all.filter(function (u) { return !related.has(Number(u.id)); }).map(function (u) { return publicUser(u); });
   return { friends: friends, incoming: incoming, outgoing: outgoing, suggestions: suggestions };
 }
@@ -341,10 +357,10 @@ function unreadMessagesCount(meId) {
 function notificationsFor(meId, seenAt) {
   const items = [];
   const reqs = db.prepare(
-    "SELECT f.created_at, u.id, u.name, u.avatar, u.city, u.last_seen FROM friendships f JOIN users u ON u.id = f.requester_id WHERE f.addressee_id = ? AND f.status = 'pending' ORDER BY f.created_at DESC LIMIT 30"
+    "SELECT f.created_at, u.id, u.name, u.avatar, u.city, u.relationship, u.last_seen FROM friendships f JOIN users u ON u.id = f.requester_id WHERE f.addressee_id = ? AND f.status = 'pending' ORDER BY f.created_at DESC LIMIT 30"
   ).all(meId);
   reqs.forEach(function (r) {
-    items.push({ type: 'friend_request', createdAt: Number(r.created_at), user: publicUser({ id: r.id, name: r.name, avatar: r.avatar, city: r.city, last_seen: r.last_seen }) });
+    items.push({ type: 'friend_request', createdAt: Number(r.created_at), user: publicUser({ id: r.id, name: r.name, avatar: r.avatar, city: r.city, relationship: r.relationship, last_seen: r.last_seen }) });
   });
   const likes = db.prepare(
     'SELECT l.created_at, l.user_id, u.name, u.avatar, p.id AS post_id, p.text AS post_text FROM likes l JOIN posts p ON p.id = l.post_id JOIN users u ON u.id = l.user_id WHERE p.user_id = ? AND l.user_id != ? ORDER BY l.created_at DESC LIMIT 30'
@@ -575,8 +591,9 @@ async function handleApi(req, res, url) {
 
   if (method === 'PATCH' && key === 'PATCH /me') {
     const body = await readJson(req);
-    let name = me.name, city = me.city || '', bio = me.bio || '', avatar = me.avatar || null;
+    let name = me.name, city = me.city || '', bio = me.bio || '', avatar = me.avatar || null, relationship = me.relationship || '';
     if ('name' in body) name = validateName(body.name);
+    if ('relationship' in body) relationship = validateRelationship(body.relationship);
     if ('city' in body) {
       city = String(body.city || '').replace(/\s+/g, ' ').trim();
       if (city.length > 60) throw new HttpError(400, 'Город — максимум 60 символов.');
@@ -586,14 +603,14 @@ async function handleApi(req, res, url) {
       if (bio.length > 300) throw new HttpError(400, 'О себе — максимум 300 символов.');
     }
     if ('avatar' in body) avatar = validateImage(body.avatar, 400000, 'Аватар');
-    db.prepare('UPDATE users SET name = ?, city = ?, bio = ?, avatar = ? WHERE id = ?').run(name, city, bio, avatar, meId);
+    db.prepare('UPDATE users SET name = ?, city = ?, bio = ?, avatar = ?, relationship = ? WHERE id = ?').run(name, city, bio, avatar, relationship, meId);
     json(res, 200, { user: publicUser(userById(meId), { self: true }) });
     return;
   }
 
   if (method === 'GET' && key === 'GET /users') {
     const q = String(url.searchParams.get('q') || '').trim().toLowerCase();
-    const rows = db.prepare('SELECT id, name, avatar, city, last_seen FROM users WHERE id != ? ORDER BY name COLLATE NOCASE ASC').all(meId);
+    const rows = db.prepare('SELECT id, name, avatar, city, relationship, last_seen FROM users WHERE id != ? ORDER BY name COLLATE NOCASE ASC').all(meId);
     const list = rows.filter(function (u) {
       if (!q) return true;
       return (u.name + ' ' + (u.city || '')).toLowerCase().indexOf(q) >= 0;

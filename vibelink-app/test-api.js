@@ -132,6 +132,25 @@ async function main() {
     // --- профиль
     r = await req('PATCH', '/api/me', { name: 'Егор Лебедев', city: 'Самара', bio: 'Создатель VibeLink' }, egorCookie2);
     check('patch me', r.status === 200 && r.json.user.city === 'Самара' && r.json.user.bio === 'Создатель VibeLink', r.json);
+    check('new user relationship is empty', r.json.user.relationship === '', r.json.user.relationship);
+    r = await req('PATCH', '/api/me', { relationship: 'taken' }, egorCookie2);
+    check('patch relationship taken', r.status === 200 && r.json.user.relationship === 'taken', r.json);
+    r = await req('GET', '/api/users/' + egorId, undefined, marinaCookie);
+    check('user card exposes relationship', r.status === 200 && r.json.user.relationship === 'taken' && r.json.isSelf === false, r.json.user);
+    r = await req('PATCH', '/api/me', { relationship: 'interested' }, egorCookie2);
+    check('patch relationship interested', r.status === 200 && r.json.user.relationship === 'interested', r.json);
+    r = await req('PATCH', '/api/me', { relationship: 'not_interested' }, egorCookie2);
+    check('patch relationship not_interested', r.status === 200 && r.json.user.relationship === 'not_interested', r.json);
+    r = await req('PATCH', '/api/me', { relationship: 'любовь до гроба' }, egorCookie2);
+    check('bad relationship rejected', r.status === 400, r.status);
+    r = await req('PATCH', '/api/me', { relationship: '' }, egorCookie2);
+    check('relationship can be cleared', r.status === 200 && r.json.user.relationship === '', r.json);
+    r = await req('PATCH', '/api/me', { relationship: 'taken' }, egorCookie2);
+    r = await req('GET', '/api/users/' + egorId, undefined, marinaCookie);
+    check('other user sees relationship', r.status === 200 && r.json.user.relationship === 'taken' && r.json.user.id === egorId, r.json.user);
+    r = await req('GET', '/api/users', undefined, marinaCookie);
+    var egorInList = r.json.users.filter(function (u) { return u.id === egorId; })[0];
+    check('users list exposes relationship', !!egorInList && egorInList.relationship === 'taken', egorInList);
     r = await req('GET', '/api/users/' + marinaId, undefined, egorCookie2);
     check('user card', r.status === 200 && r.json.relation === 'none' && r.json.isSelf === false && r.json.user.name === 'Марина Ковалёва', r.json);
     r = await req('GET', '/api/users/9999', undefined, egorCookie2);
