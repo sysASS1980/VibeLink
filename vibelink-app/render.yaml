@@ -1,0 +1,25 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Создатель — Егор Лебедев.
+# Важно: постоянный диск (disk) на Render доступен только на платных тарифах (Starter и выше),
+# поэтому plan: starter. Без диска база SQLite пропадёт при перезапуске сервиса.
+services:
+  - type: web
+    name: vibelink
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: VIBELINK_NO_OPEN
+        value: "1"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: VIBELINK_DB
+        value: /var/data/vibelink.db
+    disk:
+      name: vibelink-data
+      mountPath: /var/data
+      sizeGB: 1

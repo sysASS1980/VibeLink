@@ -1,0 +1,1803 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>VibeLink</title>
+<style>
+  :root {
+    --bar: #3b5998;
+    --bar-deep: #2f4a85;
+    --bar-line: #1d2f5c;
+    --ink: #1c1c1c;
+    --blue: #3b5998;
+    --blue-dk: #2f4a85;
+    --link: #3b5998;
+    --page: #ffffff;
+    --head: #d1dcf0;
+    --head-ink: #2f4a85;
+    --head-2: #dbe6f9;
+    --head-3: #aebddb;
+    --head-line: #8a9ec4;
+    --btn-1: #8aa6d6;
+    --btn-2: #3b5998;
+    --btn-ink: #ffffff;
+    --well: #efefef;
+    --field: #ffffff;
+    --field-line: #9fa8bd;
+    --rule: #c9c9c9;
+    --row: #e9eef8;
+    --row-hot: #d3e0f5;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 13px/1.42 Verdana, Tahoma, Geneva, "Segoe UI", Arial, sans-serif;
+    min-width: 0;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px dotted #22386b; outline-offset: 1px; }
+  .sr {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .shell { width: 982px; max-width: 100%; margin: 0 auto; }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: relative; overflow: hidden;
+    padding: 9px 0 0;
+    color: #fff;
+    background:
+      radial-gradient(circle at 15% 38%, #5b7fc4 0, rgba(91,127,196,0) 46%),
+      linear-gradient(180deg, #3d5b9b 0%, #38558f 65%, #3b5998 100%);
+    border-bottom: 1px solid var(--bar-line);
+  }
+  .topbar::before {
+    /* faint early-web network pattern */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='120' viewBox='0 0 168 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.12' stroke-width='1'%3E%3Cpath d='M0 0L28 14L56 6L84 22L112 10L140 26L168 18M0 34L28 14M56 6L56 36L84 22M112 10L112 44L140 26M0 34L24 56L56 36M84 22L84 60L112 44M140 26L140 64L168 18M24 56L0 78L28 96L56 36M84 60L56 80L84 96L112 44M140 64L112 80L140 96L168 80M28 96L60 112L84 96L112 110L140 96L168 80M0 78L0 112M0 112L60 112'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.22'%3E%3Ccircle cx='28' cy='14' r='2'/%3E%3Ccircle cx='56' cy='36' r='2'/%3E%3Ccircle cx='84' cy='22' r='2'/%3E%3Ccircle cx='112' cy='44' r='2'/%3E%3Ccircle cx='140' cy='26' r='2'/%3E%3Ccircle cx='24' cy='56' r='2'/%3E%3Ccircle cx='84' cy='60' r='2'/%3E%3Ccircle cx='140' cy='64' r='2'/%3E%3Ccircle cx='56' cy='80' r='2'/%3E%3Ccircle cx='112' cy='80' r='2'/%3E%3Ccircle cx='28' cy='96' r='2'/%3E%3Ccircle cx='84' cy='96' r='2'/%3E%3Ccircle cx='140' cy='96' r='2'/%3E%3Ccircle cx='60' cy='112' r='2'/%3E%3Ccircle cx='112' cy='110' r='2'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 168px 120px;
+  }
+  .topbar-art {
+    display: none;
+    position: absolute; left: 16px; top: 9px; width: 132px; height: 100px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14L100 106L180 14' stroke='%23c9d9f7' stroke-opacity='.85' stroke-width='14'/%3E%3Cpath d='M52 8L100 62L148 8' stroke='%23ffffff' stroke-opacity='.7' stroke-width='5'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='20' cy='14' r='4'/%3E%3Ccircle cx='180' cy='14' r='4'/%3E%3Ccircle cx='100' cy='106' r='4'/%3E%3Ccircle cx='52' cy='8' r='2.5' fill-opacity='.8'/%3E%3Ccircle cx='148' cy='8' r='2.5' fill-opacity='.8'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+    opacity: .92; pointer-events: none;
+  }
+  .topbar-code {
+    position: absolute; inset: 0; overflow: hidden; white-space: pre; pointer-events: none; user-select: none;
+    color: #fff; opacity: .17; font: 10px/11px Consolas, "Courier New", monospace; letter-spacing: 1px;
+  }
+  .topbar:not(.is-welcome) .topbar-code { display: none; }
+  .topbar.is-welcome { padding-top: 0; }
+  .topbar.is-welcome .topbar-art { display: block; z-index: 2; }
+  .topbar.is-welcome .topbar-inner { z-index: 3; }
+  .topbar.is-welcome .topbar-code { z-index: 1; }
+  .topbar.is-welcome .topbar-inner { flex-direction: column; align-items: center; gap: 0; padding-top: 13px; }
+  .topbar.is-welcome .brand { align-items: center; padding-bottom: 2px; }
+  .topbar.is-welcome .brand-logo { display: none; }
+  .topbar.is-welcome .brand-word {
+    font-size: 40px; letter-spacing: 1px; color: #b5caf3;
+    text-shadow: 0 0 16px rgba(170,200,255,.6), 1px 1px 0 rgba(15,28,64,.6);
+  }
+  .topbar.is-welcome .brand-word::before { content: "[ "; color: #8eaae0; }
+  .topbar.is-welcome .brand-word::after { content: " ]"; color: #8eaae0; }
+  .topbar.is-welcome .topbar-links { padding: 2px 0 13px; gap: 4px 18px; justify-content: center; }
+  .topbar.is-welcome .topbar-links a { font-size: 12px; }
+  .topbar.is-welcome + #view .welcome-row { padding-top: 14px; }
+  .topbar-inner {
+    position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
+    padding: 0 22px;
+  }
+  .brand { display: inline-flex; align-items: flex-end; gap: 10px; color: #fff; padding-bottom: 9px; }
+  .brand .wordmark { margin: 0; }
+  .brand:hover { text-decoration: none; }
+  .brand-logo {
+    position: relative; display: block; width: 46px; height: 46px; border: 1px solid #1f356b;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.35);
+    background: linear-gradient(150deg, #e2ecff 0%, #a9c1ec 45%, #5f83c7 100%);
+  }
+  .brand-logo svg { position: absolute; left: 11%; top: 11%; width: 78%; height: 78%; display: block; }
+  .brand-word {
+    font: 700 27px/1 Georgia, "Times New Roman", serif; letter-spacing: .2px; color: #fff;
+    text-shadow: 1px 1px 0 rgba(20,35,75,.55);
+  }
+  .brand-word.wordmark { font-weight: 700; }
+  .topbar-links { display: flex; flex-wrap: wrap; gap: 4px 15px; padding-top: 6px; }
+  .topbar-links a { color: #e8eefc; font-size: 11.5px; }
+  .topbar-links a:hover { color: #fff; }
+  .topbar-links a[aria-current="page"] { color: #fff; text-decoration: underline; font-weight: bold; }
+  .subbar {
+    position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px;
+    border-top: 1px solid rgba(255,255,255,.28);
+    padding: 5px 22px 5px;
+    background: rgba(255,255,255,.07);
+    font-size: 12px;
+  }
+  .subbar .who { color: #fff; font-weight: bold; }
+  .subbar .ctx { color: #dfe7fa; }
+  .subbar .flip { margin-left: auto; }
+
+  /* ---------- welcome ---------- */
+  .welcome-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 12px 0; }
+  .loginbox {
+    flex: 0 0 196px;
+    border: 1px dashed #9aa8c4;
+    padding: 9px 10px 12px;
+    background: #fafbff;
+  }
+  .loginbox-title { margin: 0 0 4px; font-size: 11px; color: #55607a; text-align: center; }
+  .loginbox label { display: block; font-size: 11px; color: #333; margin: 5px 0 2px; text-align: center; }
+  .loginbox input {
+    display: block; width: 100%; height: 23px; padding: 2px 4px;
+    border: 1px solid #8d9ab5; background: #fff;
+  }
+  .loginbox input[aria-invalid="true"] { border-color: #b3261e; background: #fff5f3; }
+  .loginbox-actions { display: flex; flex-direction: column; align-items: center; gap: 5px; margin-top: 9px; }
+  .loginbox-actions .btn { min-width: 74px; text-align: center; }
+  .loginbox-msg { min-height: 15px; margin: 8px 0 0; font-size: 11px; color: #b3261e; text-align: center; }
+
+  .panel {
+    flex: 1 1 auto; min-width: 0;
+    border: 1px solid #2f4a85;
+    padding: 10px 22px 26px;
+    background: #fff;
+  }
+  .panel-title {
+    margin: 0; padding: 3px 4px 6px;
+    border-bottom: 1px solid var(--head-line);
+    color: #1f3a73; font-weight: bold; font-size: 14px;
+    background: linear-gradient(180deg, #e6eefb, #ffffff);
+  }
+  .panel h2 {
+    margin: 26px 0 22px; text-align: center;
+    font: 700 26px/1.15 Arial, Helvetica, Verdana, sans-serif; letter-spacing: .3px;
+    color: #111;
+  }
+  .panel p { margin: 0 0 16px; font-size: 13.5px; }
+  .panel .lead-list { margin: -2px 0 16px; padding-left: 44px; font-size: 13.5px; line-height: 1.6; }
+  .panel .center { text-align: center; }
+  .panel-actions { display: flex; justify-content: center; gap: 6px; margin-top: 20px; }
+  .panel-actions .btn { min-width: 92px; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-block; cursor: pointer;
+    border: 1px solid #263f78; border-radius: 0;
+    padding: 2px 11px 3px;
+    color: var(--btn-ink);
+    font-size: 12px; line-height: 1.4;
+    background: linear-gradient(180deg, var(--btn-1) 0%, var(--btn-2) 55%, var(--btn-2) 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .btn:hover { filter: brightness(1.08); text-decoration: none; }
+  .btn:active { background: var(--btn-2); box-shadow: inset 0 1px 2px rgba(0,0,0,.35); }
+  .btn[disabled] { opacity: .55; cursor: default; filter: none; }
+  .btn-plain {
+    display: inline-block; cursor: pointer; padding: 1px 7px;
+    border: 1px solid #9aa5bb; background: linear-gradient(180deg, #fff, #e6eaf2);
+    color: #22355f; font-size: 11px;
+  }
+  .btn-plain:hover { background: #eef2fa; text-decoration: none; }
+  .btn-plain[disabled] { opacity: .5; cursor: default; }
+  .btn-link { background: none; border: 0; padding: 0; color: var(--link); cursor: pointer; font-size: 11px; text-decoration: underline; }
+
+  /* ---------- footer ---------- */
+  .foot {
+    margin: 16px 0 26px; text-align: center; color: #3b5998; font-size: 11.5px; line-height: 1.55;
+  }
+  .foot .flinks a { margin: 0 6px; }
+  .foot .fnote { color: #444; font-size: 11px; }
+  .foot .brandline { color: #111; font-size: 12px; }
+
+  /* ---------- welcome extras ---------- */
+  .ticker {
+    margin-top: 22px; border: 1px solid #c3cfe6; background: #f6f8fd;
+  }
+  .ticker-head {
+    margin: 0; padding: 2px 8px; border-bottom: 1px solid #c3cfe6;
+    background: linear-gradient(180deg, #e3ebfa, #d6e0f5); color: #2f4a85; font-size: 11px; font-weight: bold;
+  }
+  .ticker ul { list-style: none; margin: 0; padding: 6px 10px 8px; font-size: 11.5px; }
+  .ticker li { padding: 2px 0; color: #333; }
+  .ticker li b { color: #2f4a85; font-weight: normal; margin-right: 6px; }
+  .facts { margin: 26px 0 0; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+  .facts li { border: 1px solid #c3cfe6; background: #f6f8fd; padding: 7px 4px; }
+  .facts b { display: block; font: 700 19px/1.1 Georgia, "Times New Roman", serif; color: #2f4a85; }
+  .facts span { display: block; margin-top: 3px; font-size: 11px; color: #44506b; }
+
+  /* ---------- app layout ---------- */
+  .page { display: table; width: 100%; padding: 0 12px; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  .side { display: table-cell; width: 156px; vertical-align: top; padding: 12px 14px 0 0; font-size: 12px; }
+  .main { display: table-cell; vertical-align: top; padding: 12px 0 0; min-width: 0; }
+  .side-search { display: block; width: 100%; height: 23px; padding: 2px 4px; border: 1px solid #8d9ab5; background: var(--field); }
+  .side-logo { display: none; }
+  .nav { list-style: none; margin: 10px 0 0; padding: 0; }
+  .nav li { border-bottom: 1px solid #d5dbe8; }
+  .nav a, .nav button {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 6px;
+    width: 100%; padding: 5px 2px; font-size: 11.5px; color: var(--link); text-align: left;
+    background: none; border: 0; cursor: pointer;
+  }
+  .nav button { font-family: inherit; }
+  .nav a:hover, .nav button:hover { text-decoration: underline; }
+  .nav a[aria-current="page"], .nav button[aria-current="page"] { color: #111; font-weight: bold; text-decoration: none; }
+  .nav .n { color: #6a7590; font-weight: normal; font-size: 11px; }
+  .nav-sep { height: 12px; border: 0 !important; }
+  .side-note { margin-top: 18px; padding: 7px 8px; border: 1px dashed #9aa8c4; background: #fafbff; color: #4a556e; font-size: 11px; line-height: 1.45; }
+  .side-note a { display: inline-block; margin-top: 4px; }
+
+  .flash {
+    margin: 0 0 10px; padding: 6px 10px; border: 1px solid #93a8d3; background: #eaf0fb; color: #1f3a73; font-size: 12px;
+  }
+  .flash button { float: left; margin-right: 8px; background: none; border: 0; color: #1f3a73; cursor: pointer; font-size: 13px; line-height: 1.2; padding: 0 2px; }
+
+  /* section bars (old blue headers) */
+  .bar {
+    margin: 0 0 12px; padding: 3px 6px 4px;
+    background: linear-gradient(180deg, var(--head) 0%, var(--head) 55%, var(--head-2) 100%);
+    border-bottom: 1px solid var(--head-line);
+    color: var(--head-ink); font-weight: bold; font-size: 13px;
+  }
+  .bar-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .bar small { font-weight: normal; font-size: 11px; color: #44506b; }
+  .bar .act { font-weight: normal; font-size: 11px; }
+
+  /* ---------- profile ---------- */
+  .profile-top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 18px; padding: 0 4px 8px; }
+  .prof-cols { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 22px; padding: 2px 4px 0; }
+  .prof-left { flex: 0 0 190px; max-width: 100%; }
+  .prof-right { flex: 1 1 360px; min-width: 0; }
+  .prof-left .profile-links { margin-top: 10px; }
+  .prof-right .pane-h:first-of-type { margin-top: 12px; }
+  .profile-photo {
+    display: block; width: 190px; max-width: 100%; height: auto;
+    border: 1px solid #1f1f1f; background: #111;
+  }
+  .profile-photo.ava { height: auto; aspect-ratio: 1 / 1; }
+  .wall-form { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 4px 8px; }
+  .wall-form input { flex: 1 1 220px; min-width: 0; height: 24px; padding: 2px 5px; border: 1px solid var(--field-line); background: var(--field); }
+  .wall-form input[aria-invalid="true"] { border-color: #b3261e; background: #fff5f3; }
+  .wall-list { list-style: none; margin: 0; padding: 0 4px; }
+  .wall-list li { padding: 7px 2px; border-bottom: 1px solid #e2e6ef; font-size: 12.5px; }
+  .wall-list .wfrom { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 2px; font-size: 11px; color: #55607a; }
+  .wall-list .wfrom b { color: #1b3a78; }
+  .wall-list p { margin: 0; overflow-wrap: anywhere; }
+  .profile-id { padding-top: 2px; }
+  .profile-name { margin: 0; font: 700 20px/1.2 Arial, Helvetica, Verdana, sans-serif; color: #1c1c1c; }
+  .profile-sub { margin: 4px 0 0; font-size: 12px; color: #222; }
+  .profile-sub b { font-weight: bold; }
+  .profile-meta { display: grid; grid-template-columns: 112px 1fr; gap: 2px 8px; margin: 18px 0 0; font-size: 12px; }
+  .profile-meta dt { color: #55607a; }
+  .profile-meta dd { margin: 0; color: #1b3a78; }
+  .profile-links { list-style: none; margin: 12px 0 0; padding: 0; font-size: 12px; }
+  .profile-links li { padding: 3px 0; border-bottom: 1px solid #e2e6ef; }
+  .profile-links button { background: none; border: 0; padding: 0; color: var(--link); cursor: pointer; font-size: 12px; }
+  .profile-links button:hover { text-decoration: underline; }
+
+  .pane-h {
+    display: flex; align-items: center; gap: 8px; margin: 12px 0 8px; padding: 3px 6px 4px;
+    background: linear-gradient(180deg, var(--head-2), #e8effb);
+    border: 1px solid #c3cfe6; border-bottom-color: var(--head-line);
+    color: var(--head-ink); font-weight: bold; font-size: 12px;
+  }
+  .pane-h .tw { display: inline-block; width: 0; height: 0; border: 4px solid transparent; border-left: 6px solid #3b5998; transition: transform .12s; }
+  .pane-h[aria-expanded="true"] .tw { transform: rotate(90deg) translate(-1px, 0); }
+  .pane-h .sp { margin-left: auto; font-weight: normal; font-size: 11px; }
+  .mini-feed { margin: 0 0 4px; padding: 0 4px 0 22px; font-size: 12px; color: #333; }
+  .mini-feed li { margin: 3px 0; }
+
+  .info-grid { display: grid; grid-template-columns: 128px 1fr; gap: 5px 12px; margin: 4px 4px 0; font-size: 12px; }
+  .info-grid dt { color: #55607a; }
+  .info-grid dd { margin: 0; color: #1b3a78; line-height: 1.5; }
+  .status-box { margin: 0 4px; padding: 8px 10px; border: 1px dashed #9aa8c4; background: #fafbff; }
+  .side-search-row { display: flex; gap: 0; }
+  .side-search-row input { flex: 1 1 auto; min-width: 0; border-right: 0; }
+  .side-go { flex: 0 0 auto; padding: 1px 8px 2px; border: 1px solid #263f78; background: linear-gradient(180deg, var(--btn-1), var(--btn-2)); color: #fff; cursor: pointer; font-size: 11px; }
+  .side-go:hover { filter: brightness(1.08); }
+  .profile-links a { background: none; border: 0; padding: 0; color: var(--link); cursor: pointer; font-size: 12px; text-decoration: none; }
+  .profile-links a:hover { text-decoration: underline; }
+  .status-box .now { margin: 0 0 4px; font-size: 12px; color: #222; }
+  .status-box .now time { color: #6a7590; font-size: 11px; }
+  .status-box label { display: block; font-size: 11px; color: #55607a; margin-bottom: 3px; }
+  .status-form { display: flex; flex-wrap: wrap; gap: 6px; }
+  .status-form input { flex: 1 1 220px; min-width: 0; height: 24px; padding: 2px 5px; border: 1px solid var(--field-line); background: var(--field); }
+  .status-form input[aria-invalid="true"] { border-color: #b3261e; background: #fff5f3; }
+  .hint { margin: 5px 0 0; font-size: 11px; color: #b3261e; min-height: 0; }
+  .hint:empty { display: none; }
+
+  /* ---------- lists / cards ---------- */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 4px 6px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; cursor: pointer;
+    border: 1px solid #9eb0d2; background: #f3f6fc; color: #22355f; font-size: 11.5px;
+  }
+  .chip b { font-weight: normal; color: #5b6b8f; font-size: 11px; }
+  .chip[aria-pressed="true"] { background: #3b5998; border-color: #2f4a85; color: #fff; }
+  .chip[aria-pressed="true"] b { color: #dfe7fa; }
+
+  .tiles { list-style: none; margin: 0; padding: 0 4px; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px 12px; }
+  .tile { min-width: 0; }
+  .tile-btn { display: block; width: 100%; padding: 0; text-align: left; background: none; border: 0; cursor: pointer; }
+  .ava {
+    position: relative; display: grid; place-items: center; overflow: hidden;
+    width: 100%; aspect-ratio: 1 / 1; border: 1px solid #7f8db0;
+    background: #dfe7f7; color: #2f4a85;
+  }
+  .ava img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ava img.avatar-img { filter: none; }
+  .ava svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ava .mono { position: relative; font: 700 34px/1 Georgia, "Times New Roman", serif; letter-spacing: 1px; color: #2f4a85; opacity: .85; }
+  .tile-btn:hover .ava, .tile-btn:focus-visible .ava { border-color: #1d2f5c; box-shadow: 0 0 0 2px #c3d4f5; }
+  .tile-name { display: block; margin-top: 4px; font-weight: bold; font-size: 12px; color: var(--link); }
+  .tile-btn:hover .tile-name { text-decoration: underline; }
+  .tile-meta { display: block; font-size: 11px; color: #44506b; }
+  .tile-actions { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .empty { margin: 6px 4px; padding: 14px 12px; border: 1px dashed #9aa8c4; background: #fafbff; color: #44506b; font-size: 12px; }
+
+  .rows { list-style: none; margin: 0; padding: 0 4px; }
+  .row {
+    display: flex; align-items: center; gap: 10px; padding: 6px 4px;
+    border-bottom: 1px solid #e2e6ef; cursor: pointer;
+  }
+  .row:hover { background: #f3f6fc; }
+  .row .ava { width: 40px; height: 40px; aspect-ratio: auto; flex: 0 0 40px; }
+  .row .ava .mono { font-size: 15px; }
+  .row .rt { flex: 1 1 auto; min-width: 0; }
+  .row .rt b { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .rt span { display: block; font-size: 11px; color: #55607a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .dot { width: 8px; height: 8px; border-radius: 50%; background: #3b5998; flex: 0 0 8px; }
+  .row .when { font-size: 11px; color: #55607a; white-space: nowrap; }
+
+  /* ---------- messages ---------- */
+  .msg-grid { display: table; width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  .msg-list { display: table-cell; width: 230px; vertical-align: top; border-right: 1px solid #c3cfe6; padding-right: 10px; }
+  .msg-read { display: table-cell; vertical-align: top; padding-left: 12px; }
+  .msg-item {
+    display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid #e2e6ef;
+    padding: 6px 4px; cursor: pointer; font-size: 11.5px;
+  }
+  .msg-item:hover { background: #f3f6fc; }
+  .msg-item[aria-current="true"] { background: #e3ebfa; }
+  .msg-item b { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .msg-item span { display: flex; justify-content: space-between; gap: 6px; color: #55607a; }
+  .msg-item .un { color: #2f4a85; font-weight: bold; }
+  .thread { margin: 0; padding: 0; list-style: none; }
+  .thread li { margin-bottom: 9px; padding: 7px 9px; border: 1px solid #c3cfe6; background: #fafbff; font-size: 12.5px; }
+  .thread li.me { background: #f1f5fc; border-color: #a9bbdc; }
+  .thread .from { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 3px; font-size: 11px; color: #55607a; }
+  .thread .from a { font-weight: bold; }
+  .thread p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .reply { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .reply input { flex: 1 1 240px; min-width: 0; height: 24px; padding: 2px 5px; border: 1px solid var(--field-line); background: var(--field); }
+  .reply input[aria-invalid="true"] { border-color: #b3261e; background: #fff5f3; }
+
+  /* ---------- forms ---------- */
+  .form-grid { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 7px 10px; padding: 0 4px; font-size: 12px; align-items: center; }
+  .form-grid label { color: #44506b; }
+  .form-grid label small { display: block; font-size: 11px; color: #6a7590; }
+  .form-grid input[type="text"], .form-grid input[type="email"], .form-grid input[type="password"], .form-grid select {
+    width: 100%; height: 25px; padding: 2px 5px; border: 1px solid var(--field-line); background: var(--field);
+  }
+  .form-grid [aria-invalid="true"] { border-color: #b3261e; background: #fff5f3; }
+  .form-grid .check { display: flex; align-items: center; gap: 6px; color: inherit; }
+  .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 4px 0; }
+  .form-foot .hint { margin: 0; }
+
+  /* ---------- photos ---------- */
+  .gallery { list-style: none; margin: 0; padding: 0 4px; display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 10px; }
+  .gallery figure { margin: 0; border: 1px solid #9aa8c4; background: #f3f6fc; padding: 4px; }
+  .gallery .ava { border-color: #7f8db0; }
+  .gallery figcaption { padding: 4px 2px 2px; font-size: 11px; color: #44506b; }
+  .upload { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 4px 12px; font-size: 12px; color: #44506b; }
+  .file-btn { position: relative; overflow: hidden; display: inline-block; }
+  .file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .file-btn:focus-within { outline: 2px dotted #22386b; outline-offset: 1px; }
+
+  .about-copy { padding: 0 6px; font-size: 13px; line-height: 1.55; }
+  .about-copy h3 { margin: 16px 0 4px; font-size: 13px; color: #2f4a85; }
+  .about-copy ul { margin: 4px 0; padding-left: 20px; }
+  .about-copy p { margin: 0 0 8px; }
+
+  /* ---------- dialog ---------- */
+  .modal {
+    position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px;
+    background: rgba(18, 28, 56, .55);
+  }
+  .modal-box {
+    width: 400px; max-width: 100%; max-height: calc(100vh - 32px); overflow: auto;
+    border: 1px solid #1d2f5c; background: #fff; box-shadow: 3px 3px 0 rgba(20, 35, 75, .35);
+  }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 4px 6px 4px 10px; color: #fff; font-weight: bold; font-size: 12.5px;
+    background: linear-gradient(180deg, #4a6aab, #3b5998);
+  }
+  .modal-head button { background: none; border: 0; color: #fff; cursor: pointer; font-size: 16px; line-height: 1; padding: 0 4px; }
+  .modal-body { padding: 14px 12px 12px; }
+
+  /* ---------- mobile ---------- */
+  @media (max-width: 760px) {
+    .topbar-inner { flex-direction: column; align-items: flex-start; gap: 0; padding: 0 12px; }
+    .topbar-links { padding: 0 0 6px 56px; gap: 3px 12px; }
+    .subbar { padding: 5px 12px; }
+    .brand-logo { width: 38px; height: 38px; }
+    .brand-word { font-size: 23px; }
+    .topbar.is-welcome .topbar-art { width: 74px; height: 56px; left: 8px; top: 10px; opacity: .8; }
+    .topbar.is-welcome .brand-word { font-size: 30px; }
+    .topbar.is-welcome .topbar-inner { padding-top: 10px; }
+    .welcome-row { flex-direction: column-reverse; padding: 10px 10px 0; }
+    .loginbox { flex: none; width: 100%; }
+    .panel { width: 100%; padding: 8px 12px 18px; }
+    .panel h2 { font-size: 20px; margin: 18px 0 14px; }
+    .facts { grid-template-columns: repeat(2, 1fr); }
+    .page { display: block; padding: 0 10px; }
+    .side, .main { display: block; width: auto; padding: 10px 0 0; }
+    .side { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "search logo" "nav nav" "note note"; gap: 8px 10px; padding-bottom: 4px; border-bottom: 1px solid #c3cfe6; }
+    .side-search-row { grid-area: search; }
+    .side-logo { display: block; grid-area: logo; width: 30px; height: 30px; border: 1px solid #8d9ab5; background: linear-gradient(150deg, #e2ecff 0%, #a9c1ec 45%, #5f83c7 100%); box-sizing: border-box; padding: 3px; }
+    .side-logo svg { display: block; width: 100%; height: 100%; }
+    .nav { grid-area: nav; display: flex; flex-wrap: wrap; gap: 0 12px; margin: 0; }
+    .nav li { border-bottom: 0; }
+    .nav a, .nav button { width: auto; padding: 3px 2px; }
+    .nav-sep { display: none; }
+    .side-note { grid-area: note; margin: 0; }
+    .topbar.is-welcome .topbar-links { padding-bottom: 10px; }
+    .profile-photo { width: 150px; }
+    .prof-cols { display: block; }
+    .prof-left { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 14px; margin-bottom: 4px; }
+    .prof-left .profile-links { flex: 1 1 150px; margin-top: 0; }
+    .profile-meta { grid-template-columns: 100px 1fr; margin-top: 10px; }
+    .info-grid { grid-template-columns: 112px 1fr; }
+    .msg-grid, .msg-list, .msg-read { display: block; width: auto; }
+    .msg-list { border-right: 0; border-bottom: 1px solid #c3cfe6; padding: 0 0 8px; }
+    .msg-read { padding: 10px 0 0; }
+    .form-grid { grid-template-columns: 1fr; gap: 3px; }
+    .form-grid label { margin-top: 6px; }
+    .tiles { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 9px; }
+    .gallery { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+  }
+  @media (max-width: 420px) {
+    .brand-word { font-size: 21px; }
+    .topbar-links { padding-left: 0; }
+    .profile-top { gap: 8px 12px; }
+    .profile-photo { width: 124px; }
+    .profile-name { font-size: 17px; }
+    .prof-left .profile-links { flex-basis: 100%; }
+    .info-grid { grid-template-columns: 1fr; gap: 0 0; }
+    .info-grid dt { margin-top: 6px; }
+    .info-grid dt:first-child { margin-top: 0; }
+    .status-form input, .reply input, .wall-form input { flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pane-h .tw { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="sr" href="#main">К содержимому</a>
+
+<header class="topbar">
+  <div class="topbar-code" id="topbar-code" aria-hidden="true"></div>
+  <div class="topbar-art" aria-hidden="true"></div>
+  <div class="shell topbar-inner">
+    <a class="brand" href="#/" aria-label="VibeLink — на главную">
+      <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><path d="M14 12L50 82L86 12" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".35" transform="translate(2 4)"/><path d="M14 12L50 82L86 12" fill="none" stroke="#3b5998" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 12L50 82L86 12" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1.5 -1.5)"/></svg></span>
+      <h1 class="brand-word wordmark">VibeLink</h1>
+    </a>
+    <nav class="topbar-links" aria-label="Основная навигация"></nav>
+  </div>
+  <div class="subbar" id="subbar"></div>
+</header>
+
+<div class="shell" id="view"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal-box">
+    <div class="modal-head">
+      <span id="modal-title"></span>
+      <button type="button" id="modal-x" aria-label="Закрыть окно">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<noscript>
+  <div class="shell" style="padding:16px">
+    <p>Для VibeLink нужен включённый JavaScript: профиль, друзья и сообщения работают в браузере.</p>
+  </div>
+</noscript>
+
+<template id="vl-assets">
+  <img src="assets/portrait.jpg" alt="">
+  <img src="assets/thumb.jpg" alt="">
+</template>
+<script>
+(function () {
+  "use strict";
+
+  var A = {};
+  (function snapAssets() {
+    var t = document.getElementById("vl-assets");
+    if (!t) return;
+    var imgs = t.content ? t.content.querySelectorAll("img") : t.querySelectorAll("img");
+    if (imgs[0]) A.portrait = imgs[0].getAttribute("src");
+    if (imgs[1]) A.thumb = imgs[1].getAttribute("src");
+    if (t.parentNode) t.parentNode.removeChild(t);
+  })();
+  var MARK_SVG = '<svg viewBox="0 0 100 100" focusable="false" aria-hidden="true"><path d="M14 12L50 82L86 12" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".35" transform="translate(2 4)"/><path d="M14 12L50 82L86 12" fill="none" stroke="#3b5998" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 12L50 82L86 12" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1.5 -1.5)"/></svg>';
+
+  /* ================= demo people (вымышленные) ================= */
+
+  var ME = {
+    id: "me", first: "Александр", short: "Александр", email: "alex@vibelink.su", pass: "vibelink",
+    network: "VibeLink", school: "", city: "Самара, Россия",
+    sex: "Мужской", seeking: "Женщины",
+    aim: "alex_vibelink", mobile: "", politics: "Не указано",
+    interests: "Веб-разработка, музыка, наушники, ретро-интерфейсы, музыкальные открытия",
+    music: "Ночные плейлисты, инди, синтвейв, пост-панк, всё, что звучит в хороших наушниках",
+    tv: "Не указано", movies: "Не указано", quotes: "«Тишина — это тоже трек»",
+    status: "Собираю свой VibeLink",
+    statusAt: "сегодня в 18:20", year: "2026"
+  };
+  // Значение «Интересуется» не выбирается за пользователя: он задаёт его сам в «Моём аккаунте».
+
+  var PEOPLE = [
+    { id: "p1", first: "Марина", last: "К.", network: "VibeLink", school: "Самарский университет", city: "Самара", hue: 0,
+      g: "f1", aim: "marina.k@vibelink.su", status: "Слушаю новый плейлист", interests: "Фотография, велопрогулки, кофе", music: "Инди-поп, дрим-поп" },
+    { id: "p2", first: "Дмитрий", last: "Е.", network: "VibeLink", school: "Политех", city: "Самара", hue: 1,
+      g: "m1", aim: "dmitry.e@vibelink.su", status: "Пишу курсовую по алгоритмам", interests: "Ретро-компьютеры, шахматы, музыка 80-х", music: "Синтвейв, электроника" },
+    { id: "p3", first: "Анна", last: "Л.", network: "VibeLink", school: "Художественное училище", city: "Тольятти", hue: 2,
+      g: "f2", aim: "anna.l@vibelink.su", status: "Рисую по ночам", interests: "Иллюстрация, кино, настолки", music: "Пост-панк, инди" },
+    { id: "p4", first: "Илья", last: "В.", network: "VibeLink", school: "Лицей №1", city: "Самара", hue: 3,
+      g: "m2", aim: "ilya.v@vibelink.su", status: "Ищу команду для турнира", interests: "Баскетбол, видеомонтаж, подкасты", music: "Хип-хоп, драм-н-бейс" },
+    { id: "p5", first: "Софья", last: "Р.", network: "VibeLink", school: "Самарский университет", city: "Самара", hue: 4,
+      g: "f3", aim: "sofya.r@vibelink.su", status: "Читаю перед сном", interests: "Литература, театр, фотография на плёнку", music: "Джаз, соул" },
+    { id: "p6", first: "Никита", last: "С.", network: "VibeLink", school: "Политех", city: "Самара", hue: 5,
+      g: "m3", aim: "nikita.s@vibelink.su", status: "Синтезирую очередной трек", interests: "Синтезаторы, звукорежиссура, Arduino", music: "Эмбиент, синтвейв" },
+    { id: "p7", first: "Полина", last: "М.", network: "VibeLink", school: "Школа дизайна", city: "Самара", hue: 6,
+      g: "f4", aim: "polina.m@vibelink.su", status: "Рисую макет для нового проекта", interests: "Типографика, ретро-веб, скетчи", music: "Поп-панк, инди-рок" },
+    { id: "p8", first: "Егор", last: "Т.", network: "VibeLink", school: "Политех", city: "Новокуйбышевск", hue: 7,
+      g: "m4", aim: "egor.t@vibelink.su", status: "Ищу идею для стартапа", interests: "Стартапы, стартапы и ещё раз стартапы", music: "Хаус, минимал" },
+    { id: "p9", first: "Виктория", last: "Н.", network: "VibeLink", school: "Медицинский колледж", city: "Самара", hue: 0,
+      g: "f5", aim: "viktoria.n@vibelink.su", status: "Между парами", interests: "Волейбол, кулинария, сериалы", music: "Инди, акустика" },
+    { id: "p10", first: "Роман", last: "А.", network: "VibeLink", school: "Самарский университет", city: "Самара", hue: 1,
+      g: "m5", aim: "roman.a@vibelink.su", status: "Смотрю старые клипы на VHS", interests: "Кино, графика 90-х, фотография", music: "Нью-вейв, рок-н-ролл" },
+    { id: "p11", first: "Ксения", last: "Д.", network: "VibeLink", school: "Волжский колледж", city: "Самара", hue: 2,
+      g: "f6", aim: "ksenia.d@vibelink.su", status: "Учусь играть на гитаре", interests: "Музыка, походы, языки", music: "Фолк-рок, акустика" },
+    { id: "p12", first: "Артём", last: "П.", network: "VibeLink", school: "Политех", city: "Тольятти", hue: 3,
+      g: "m6", aim: "artem.p@vibelink.su", status: "Собираю плейлист для пробежек", interests: "Спорт, велосипед, подкасты", music: "Электроника, драм-н-бейс" }
+  ];
+  PEOPLE.forEach(function (p) { p.name = p.first + " " + p.last; });
+  var BY_ID = { me: ME };
+  PEOPLE.forEach(function (p) { BY_ID[p.id] = p; });
+
+  var GRADS = [
+    ["#dfe8fb", "#9fb7e6", "#3b5998"], ["#e4ebfc", "#a9bfe9", "#2f4a85"], ["#dbe5fa", "#8fa9dd", "#27407a"],
+    ["#e8eefc", "#b3c6ec", "#35528f"], ["#e1e9fb", "#9ab2e2", "#2c477f"], ["#e6edfc", "#a3b9e8", "#314d88"],
+    ["#e9effd", "#aec2ea", "#3a5796"], ["#e0e8fa", "#97b0e0", "#2a4378"], ["#e3eafb", "#a5bae6", "#33508c"],
+    ["#e7edfc", "#b0c3e9", "#35528f"], ["#dde6fa", "#93ace0", "#28417a"], ["#e4eafc", "#a2b8e5", "#314d88"]
+  ];
+  var LETTER = /[A-Za-zА-Яа-яЁё]/;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function rawLine(p) {
+    return 'L' + p.first.slice(0, 1).toUpperCase() + p.last.slice(0, 1).toUpperCase();
+  }
+
+  function avatar(p, src) {
+    if (!p) return "";
+    if (p.id === "me") {
+      return src === "portrait"
+        ? '<img class="avatar-img" src="' + A.portrait + '" alt="Фото ' + esc(ME.first) + '">'
+        : '<img class="avatar-img" src="' + A.thumb + '" alt="Фото ' + esc(ME.first) + '">';
+    }
+    var gr = GRADS[p.hue % GRADS.length];
+    var bgId = "g" + p.hue + (src === "s" ? "s" + p.id : "b" + p.id);
+    var shape;
+    if (p.g.charAt(0) === "f") {
+      shape = p.g.charAt(1) === "1"
+        ? '<path d="M50 20a21 21 0 0 1 21 21c0 9-4 17-11 21l-3 3v5c9 2 15 4 18 7v23H25V77c3-3 9-5 18-7v-5l-3-3c-7-4-11-12-11-21a21 21 0 0 1 21-21z"/>'
+        : '<circle cx="50" cy="36" r="19"/><path d="M50 14c-13 0-23 8-24 23 6-3 10-8 12-13 5 8 19 12 36 12-1-13-10-22-24-22z"/><path d="M20 100V82c0-9 13-14 30-14s30 5 30 14v18z"/>';
+    } else {
+      shape = p.g.charAt(1) === "1"
+        ? '<circle cx="50" cy="36" r="20"/><path d="M22 100V84c0-8 14-13 28-13s28 5 28 13v16z"/>'
+        : '<path d="M50 15a20 20 0 0 1 20 20v6h-5v-5c-8 2-19 1-26-6l-3 11h-6v-6a20 20 0 0 1 20-20z"/><circle cx="50" cy="40" r="15"/><path d="M20 100V86c0-8 14-12 30-12s30 4 30 12v14z"/>';
+    }
+    return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
+      '<defs><linearGradient id="' + bgId + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="' + gr[0] + '"/><stop offset=".55" stop-color="' + gr[1] + '"/><stop offset="1" stop-color="' + gr[2] + '"/>' +
+      '</linearGradient></defs>' +
+      '<rect width="100" height="100" fill="url(#' + bgId + ')"/>' +
+      '<g fill="#ffffff" fill-opacity=".26">' + shape + '</g>' +
+      '<g fill="#ffffff" fill-opacity=".55">' + shape + '</g>' +
+      '<circle cx="16" cy="16" r="2" fill="#fff" fill-opacity=".5"/><circle cx="84" cy="22" r="1.5" fill="#fff" fill-opacity=".5"/><circle cx="78" cy="12" r="2.5" fill="#fff" fill-opacity=".35"/>' +
+      '</svg><span class="mono" aria-hidden="true">' + esc(rawLine(p).slice(1)) + '</span>';
+  }
+
+  /* ================= state ================= */
+
+  var KEY = "vibelink.v1";
+  function seed() {
+    return {
+      auth: false,
+      tab: "profile",
+      openPanes: { mini: true, personal: true },
+      status: ME.status, statusAt: ME.statusAt,
+      statusLog: [],
+      friends: ["p1", "p2", "p6", "p7", "p10"],
+      incoming: ["p3", "p4", "p9"],
+      blockTitle: "None",
+      profileTab: "friends", friendFilter: "all", friendQuery: "",
+      accountForm: { interested: "", politics: "Не указано" },
+      privacy: { searchable: true, wall: "friends", emailNote: true },
+      unread: 1,
+      threads: [
+        {
+          id: "t1", with: "p1", unread: 1, messages: [
+            { me: false, text: "Привет! Видела твой профиль — прикольная идея с соцсетью в стиле 2004-го.", t: "17:42" },
+            { me: false, text: "Когда начнёшь раздавать инвайты, я первая в очереди :)", t: "17:43" }
+          ]
+        },
+        {
+          id: "t2", with: "p2", unread: 0, messages: [
+            { me: true, text: "Дим, а ты уже зарегистрировался во VibeLink?", t: "вчера, 21:10" },
+            { me: false, text: "Ага, профиль заполнил. Мой адрес там есть в AIM-строке, пиши.", t: "вчера, 21:15" },
+            { me: true, text: "Ок, до связи!", t: "вчера, 21:16" }
+          ]
+        }
+      ],
+      activeThread: "t1",
+      photos: [],
+      wall: [
+        { id: "w1", from: "p1", text: "Классный профиль! Лицо в шапке — это ты придумал? Очень в духе первых соцсетей.", t: "вчера, 23:14" },
+        { id: "w2", from: "p6", text: "Слушай, а мини-лента правда обновляется? Проверил — работает. Респект.", t: "сегодня, 10:02" }
+      ],
+      nextId: 100
+    };
+  }
+
+  var storeOK = true, loadBroken = false;
+  function knownPeople() { var ids = {}; PEOPLE.forEach(function (p) { ids[p.id] = true; }); return ids; }
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return seed();
+      var d = JSON.parse(raw), s = seed();
+      if (!d || typeof d !== "object") return s;
+      Object.keys(s).forEach(function (k) { if (d[k] !== undefined) s[k] = d[k]; });
+      s.accountForm = Object.assign({ interested: "", politics: "Не указано" }, d.accountForm || {});
+      s.privacy = Object.assign({ searchable: true, wall: "friends", emailNote: true }, d.privacy || {});
+      var ids = knownPeople();
+      function cleanIds(arr, st) {
+        if (!Array.isArray(arr)) return st;
+        var out = [];
+        arr.forEach(function (id) { if (ids[id] && out.indexOf(id) < 0) out.push(id); });
+        return out;
+      }
+      s.friends = cleanIds(s.friends, s.friends);
+      s.incoming = cleanIds(s.incoming, s.incoming).filter(function (id) { return s.friends.indexOf(id) < 0; });
+      if (!Array.isArray(s.threads)) s.threads = [];
+      s.threads = s.threads.filter(function (t) { return t && ids[t.with] && Array.isArray(t.messages); });
+      if (!s.threads.some(function (t) { return t.id === s.activeThread; })) s.activeThread = s.threads.length ? s.threads[0].id : "";
+      if (!Array.isArray(s.photos)) s.photos = [];
+      if (!Array.isArray(s.wall)) s.wall = seed().wall;
+      if (d.owner && typeof d.owner === "object" && !d.accountForm) {
+        var own = {};
+        Object.keys(d.owner).forEach(function (k) { if (ME[k] !== undefined) own[k] = ME[k]; });
+        Object.assign(ME, own);
+      }
+      return s;
+    } catch (e) { storeOK = false; loadBroken = true; return seed(); }
+  }
+  if (loadBroken) { try { window.localStorage.removeItem(KEY); } catch (e) {} }
+  function save() {
+    try { window.localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) { storeOK = false; }
+  }
+  var state = load();
+
+  var flash = "", flashAt = 0;
+  function setFlash(text) { flash = text || ""; flashAt = Date.now(); }
+
+  /* ================= helpers ================= */
+
+  function displayLine(p) {
+    if (p.id === "me") return state.accountForm.interested ? "Интересуется: " + state.accountForm.interested : "Поделиться: —";
+    return p.school + (p.city ? ", " + p.city : "");
+  }
+  function fullProfileLine(p) {
+    if (p.id === "me") return "VibeLink · " + (ME.city || "город не указан");
+    return "VibeLink · " + p.school + " · " + p.city;
+  }
+  function profileUrl(p) {
+    return p.id === "me" ? "#/profile" : "#/user/" + p.id;
+  }
+  function unreadTotal() { return state.threads.reduce(function (n, t) { return n + (t.unread ? 1 : 0); }, 0); }
+  function incomingCount() { return state.incoming.filter(function (id) { return BY_ID[id]; }).length; }
+
+  function topLinks() {
+    if (!state.auth) {
+      return '<a href="#/" data-action="login-focus">login</a><a href="#/" data-action="register">register</a><a href="#/about">about</a>';
+    }
+    var cur = state.tab;
+    return [
+      ["profile", "профиль"], ["friends", "друзья"], ["photos", "фото"], ["messages", "сообщения"],
+      ["account", "аккаунт"], ["privacy", "приватность"]
+    ].map(function (x) {
+      var label = x[1] + (x[0] === "messages" && unreadTotal() ? " (" + unreadTotal() + ")" : "") + (x[0] === "friends" && incomingCount() ? " (+" + incomingCount() + ")" : "");
+      return '<a href="#/' + x[0] + '"' + (cur === x[0] ? ' aria-current="page"' : "") + '>' + label + '</a>';
+    }).join("") + '<a href="#/logout" data-action="logout">выйти</a>';
+  }
+
+  function subbar() {
+    if (!state.auth) return '<span class="who">VibeLink</span><span class="ctx">добро пожаловать</span>';
+    var title = {
+      profile: "Профиль:" + (state.blockTitle !== "None" ? " вы просматриваете страницу другого человека." : " это вы"),
+      user: "Профиль", friends: "Друзья", photos: "Фото", messages: "Сообщения", account: "Мой аккаунт", privacy: "Приватность", about: "О проекте"
+    }[state.tab] || "";
+    return '<span class="who">' + esc(ME.first) + '</span><span class="ctx">' + esc(title) + '</span><span class="flip">VibeLink</span>';
+  }
+
+  function codeDump(rows, cols) {
+    var out = "";
+    for (var r = 0; r < rows; r++) {
+      var line = "";
+      for (var c = 0; c < cols; c++) {
+        var v = Math.floor(Math.abs(Math.sin(r * 12.9898 + c * 78.233 + r * c * 0.37)) * 4096) % 4096;
+        line += v.toString(2).replace(/^/, "000000000000").slice(-12) + " ";
+      }
+      out += line + "\n";
+    }
+    return out;
+  }
+
+  function header() {
+    document.querySelector(".topbar-links").innerHTML = topLinks();
+    var sub = document.getElementById("subbar");
+    sub.innerHTML = subbar();
+    sub.hidden = !state.auth;
+    var brand = document.querySelector(".brand");
+    brand.setAttribute("href", state.auth ? "#/profile" : "#/");
+    var bar = document.querySelector(".topbar");
+    bar.classList.toggle("is-welcome", !state.auth);
+    var code = document.getElementById("topbar-code");
+    if (code && !code.textContent) { code.textContent = codeDump(16, 92); }
+  }
+
+  function foot() {
+    return '<footer class="foot">' +
+      '<div class="flinks"><a href="#/about">о проекте</a><a href="#/about">помощь</a><a href="#/about">правила</a><a href="#/privacy">приватность</a></div>' +
+      '<div class="brandline">VibeLink · версия 1.0 · ' + esc(ME.year) + ' · демо в браузере</div>' +
+      '<div class="fnote">Все люди, переписка и адреса на сайте — вымышленный демо-контент. Данные хранятся только на этом устройстве.</div>' +
+      '</footer>';
+  }
+
+  function side() {
+    var tab = state.tab;
+    function item(id, label, extra) {
+      var cur = (tab === id) || (id === "profile" && tab === "user");
+      return '<li><a href="#/' + id + '"' + (cur ? ' aria-current="page"' : "") + '><span>' + label + '</span>' + (extra ? '<span class="n">' + extra + '</span>' : "") + '</a></li>';
+    }
+    return '<aside class="side" aria-label="Разделы">' +
+      '<span class="side-logo" aria-hidden="true">' + MARK_SVG + '</span>' +
+      '<form class="side-search-row" id="side-search-form" role="search">' +
+        '<input class="side-search" type="search" placeholder="Поиск" aria-label="Поиск людей: имя, учёба, город, интерес" value="' + esc(state.friendQuery) + '" data-side-search>' +
+        '<button class="side-go" type="submit" aria-label="Найти людей">Go</button>' +
+      '</form>' +
+      '<ul class="nav">' +
+      item("profile", "Мой профиль", "edit") +
+      item("friends", "Мои друзья", String(state.friends.length)) +
+      item("photos", "Мои фото") +
+      item("messages", "Мои сообщения", unreadTotal() ? "(" + unreadTotal() + ")" : "") +
+      item("account", "Мой аккаунт") +
+      item("privacy", "Приватность") +
+      '</ul>' +
+      '<div class="side-note">Это первая версия VibeLink: всё работает локально, без сервера. <a href="#/about">Как устроено демо →</a></div>' +
+      '</aside>';
+  }
+
+  function makeSide() {
+    var tmp = document.createElement("div");
+    tmp.innerHTML = side();
+    return tmp.firstChild;
+  }
+  function makeMain() {
+    var m = document.createElement("main");
+    m.className = "main"; m.id = "main";
+    return m;
+  }
+  function viewReset() {
+    var view = document.getElementById("view");
+    view._side = null; view._main = null;
+    view.innerHTML = "";
+  }
+  function afterRender(view) {
+    var active = view.querySelector("[aria-invalid='true']");
+    if (active) { try { active.focus(); } catch (e) {} }
+    var btn = view.querySelector("[data-autofocus]");
+    if (btn) { try { btn.focus(); } catch (e) {} }
+  }
+
+  function render() {
+    var view = document.getElementById("view");
+    header();
+    var route = currentRoute();
+    if (route.name === "logout") {
+      state.auth = false; viewReset(); save(); flash = ""; go("#/"); return;
+    }
+    if (!state.auth) {
+      if (route.name !== "welcome") { go("#/"); return; }
+      if (view._side) viewReset();
+      if (!view.querySelector(".welcome-row")) view.innerHTML = viewWelcome();
+      afterRender(view);
+      return;
+    }
+    if (route.name === "welcome") { go("#/profile"); return; }
+    var tabs = { profile: viewProfile, user: viewUser, friends: viewFriends, photos: viewPhotos, messages: viewMessages, account: viewAccount, privacy: viewPrivacy, about: viewAbout, notes: viewNotes, edit: viewEdit };
+    var fn = tabs[route.name] || viewProfile;
+    if (!view._side) {
+      viewReset();
+      view._side = makeSide();
+      view._main = makeMain();
+      view.appendChild(view._side);
+      view.appendChild(view._main);
+    }
+    var freshSide = makeSide();
+    view.replaceChild(freshSide, view._side);
+    view._side = freshSide;
+    view._main.innerHTML = (flash ? '<div class="flash" role="status"><button type="button" data-action="dismiss-flash" aria-label="Скрыть уведомление">×</button><span id="flash-text">' + esc(flash) + '</span></div>' : "") + fn(route) + foot();
+    afterRender(view);
+  }
+
+  /* ================= routing ================= */
+
+  var memHash = null;
+  function currentRoute() {
+    var h = (memHash !== null ? memHash : (location.hash || "#/")).replace(/^#\/?/, "");
+    var parts = h.split("/").filter(Boolean).map(function (s) { return decodeURIComponent(s); });
+    var name = parts[0] || "welcome";
+    return { name: name, id: parts[1] || "", raw: h };
+  }
+
+  /* ================= welcome ================= */
+
+  function viewWelcome() {
+    return '<div class="welcome-row">' +
+      '<form class="loginbox" id="login-form" novalidate>' +
+        '<p class="loginbox-title">Вход для зарегистрированных</p>' +
+        '<label for="li-email">Email:</label>' +
+        '<input id="li-email" name="email" type="email" autocomplete="email" placeholder="you@example.su">' +
+        '<label for="li-pass">Пароль:</label>' +
+        '<input id="li-pass" name="pass" type="password" autocomplete="current-password">' +
+        '<div class="loginbox-actions">' +
+          '<button type="submit" class="btn" id="login-btn">login</button>' +
+          '<span class="loginbox-msg" id="login-msg" role="alert"></span>' +
+        '</div>' +
+        '<p class="loginbox-title" style="margin-top:8px;margin-bottom:0">Первый раз здесь? <a href="#/" data-action="register">Регистрация →</a></p>' +
+      '</form>' +
+      '<section class="panel" aria-labelledby="welcome-title">' +
+        '<p class="panel-title">Добро пожаловать во VibeLink!</p>' +
+        '<h2 id="welcome-title">[ Welcome to VibeLink ]</h2>' +
+        '<p>VibeLink — это онлайн-каталог, который связывает людей через социальные сети по интересам и учёбе.</p>' +
+        '<p>Мы только что открыли VibeLink для всех. Заведите профиль, найдите друзей и расскажите, что у вас происходит.</p>' +
+        '<p style="margin-bottom:6px">С помощью VibeLink вы можете:</p>' +
+        '<ul class="lead-list">' +
+          '<li>искать людей по интересам и месту учёбы</li>' +
+          '<li>смотреть друзей ваших друзей</li>' +
+          '<li>обмениваться сообщениями и записями на стене</li>' +
+          '<li>делиться статусом и фото</li>' +
+        '</ul>' +
+        '<p>Чтобы начать, зарегистрируйтесь. Если вы уже зарегистрированы, войдите.</p>' +
+        '<div class="panel-actions">' +
+          '<button type="button" class="btn" id="register-btn" data-action="register">Register</button>' +
+          '<button type="button" class="btn" data-action="login-focus">Login</button>' +
+        '</div>' +
+        '<ul class="facts" aria-label="Первый запуск VibeLink">' +
+          '<li><b>2004</b><span>дух интерфейса</span></li>' +
+          '<li><b>1 файл</b><span>всё работает офлайн</span></li>' +
+          '<li><b>12</b><span>людей в демо-каталоге</span></li>' +
+          '<li><b>0</b><span>запросов к серверу</span></li>' +
+        '</ul>' +
+        '<div class="ticker"><p class="ticker-head">Что нового во VibeLink</p><ul>' +
+          '<li><b>сейчас</b>Первый запуск: профиль, друзья, фото и сообщения работают в одном файле.</li>' +
+          '<li><b>идея</b>Синий знак V в шапке — эмблема VibeLink и значок профиля.</li>' +
+          '<li><b>скоро</b>Группы, события и заметки появятся во второй версии.</li>' +
+        '</ul></div>' +
+      '</section>' +
+    '</div>' +
+    '<footer class="foot">' +
+      '<div class="flinks"><a href="#/about">о проекте</a><a href="#/about">помощь</a><a href="#/about">правила</a><a href="#/privacy">приватность</a></div>' +
+      '<div class="brandline">VibeLink — ваша собственная сеть</div>' +
+      '<div class="fnote">VibeLink © ' + esc(ME.year) + ' · демо, работает только в этом браузере</div>' +
+    '</footer>';
+  }
+
+  /* ================= profile pieces ================= */
+
+  function profileHeader(opt) {
+    var p = opt.person;
+    var meta;
+    if (opt.owner) {
+      var inf = state.accountForm.interested;
+      meta =
+        '<dt>Email:</dt><dd>' + esc(ME.email) + '</dd>' +
+        '<dt>AIM:</dt><dd>' + esc(ME.aim || "не указан") + '</dd>' +
+        '<dt>Мобильный:</dt><dd>' + esc(ME.mobile || "не указан") + '</dd>' +
+        '<dt>Пол:</dt><dd>' + esc(ME.sex) + '</dd>' +
+        '<dt>Интересуется:</dt><dd id="meta-interested">' + (inf ? esc(inf) : '<span style="color:#6a7590">не указано · задаётся в аккаунте</span>') + '</dd>';
+    } else {
+      meta =
+        '<dt>Город:</dt><dd>' + esc(p.city) + '</dd>' +
+        '<dt>Учёба:</dt><dd>' + esc(p.school) + '</dd>' +
+        '<dt>AIM:</dt><dd>' + esc(p.aim) + '</dd>' +
+        '<dt>Интересы:</dt><dd>' + esc(p.interests) + '</dd>';
+    }
+    return '<div class="profile-id">' +
+      '<h1 class="profile-name" id="main-title">' + esc(opt.owner ? ME.first : p.name) + '</h1>' +
+      '<p class="profile-sub"><b>VibeLink</b></p>' +
+      (opt.owner
+        ? '<p class="profile-sub">' + esc(ME.city || "Город не указан") + '</p>'
+        : '<p class="profile-sub">' + esc(p.school) + ', ' + esc(p.city) + '</p>') +
+      '<dl class="profile-meta">' + meta + '</dl>' +
+    '</div>';
+  }
+
+  function wallBlock() {
+    var list = state.wall.map(function (w) {
+      var a = BY_ID[w.from] || ME;
+      return '<li><div class="wfrom"><b>' + esc(a.name) + '</b><span>' + esc(w.t) + '</span></div><p>' + esc(w.text) + '</p></li>';
+    }).join("");
+    return '<div class="pane-h" style="margin-top:10px"><span class="tw" aria-hidden="true"></span>Стена <span class="sp">' + state.wall.length + '</span></div>' +
+      '<p style="margin:0 4px 2px;font-size:11px;color:#55607a">Оставьте запись — её увидят друзья (в демо — в этом браузере).</p>' +
+      '<form class="wall-form" id="wall-form" novalidate>' +
+        '<label class="sr" for="wall-input">Запись на стене</label>' +
+        '<input id="wall-input" name="text" type="text" maxlength="140" placeholder="Написать на стене…" autocomplete="off">' +
+        '<button type="submit" class="btn">Отправить</button>' +
+      '</form>' +
+      '<p class="hint" id="wall-hint" role="alert" style="margin:0 4px 6px"></p>' +
+      (state.wall.length ? '<ul class="wall-list" id="wall-list">' + list + '</ul>' : '<div class="empty" style="margin-left:0">Записей нет. Будьте первым.</div>');
+  }
+
+  function viewProfile() {
+    state.tab = "profile"; state.blockTitle = "None";
+    var open = state.openPanes;
+    var p = ME;
+    var links =
+      '<ul class="profile-links">' +
+        '<li><a href="#/photos">View More Photos of Me (' + (state.photos.length + 1) + ')</a></li>' +
+        '<li><a href="#/edit" data-goto="edit">Edit My Profile</a></li>' +
+        '<li><a href="#/photos">Edit My Picture</a></li>' +
+        '<li><a href="#/privacy" data-goto="privacy">Edit My Privacy</a></li>' +
+        '<li><a href="#/about" data-action="badge">Create a Profile Badge</a></li>' +
+      '</ul>';
+    var mini =
+      '<button type="button" class="pane-h" aria-expanded="' + (open.mini ? "true" : "false") + '" aria-controls="pane-mini" data-pane="mini"><span class="tw" aria-hidden="true"></span>Mini-feed<span class="sp">' + (open.mini ? "свернуть" : "развернуть") + '</span></button>' +
+      '<ul class="mini-feed" id="pane-mini"' + (open.mini ? "" : " hidden") + '>' +
+        (state.statusLog.length
+          ? state.statusLog.slice(0, 4).map(function (s) { return '<li><b>Статус:</b> ' + esc(s) + '</li>'; }).join("")
+          : '<li>' + esc(ME.first) + ' зарегистрировался во VibeLink. <small>— сегодня</small></li>') +
+        '<li>' + esc(ME.first) + ' добавил <a href="#/user/p2">Дмитрия Е.</a> в друзья.</li>' +
+        '<li>' + esc(ME.first) + ' добавил <a href="#/user/p1">Марину К.</a> в друзья.</li>' +
+        '<li>' + esc(ME.first) + ' загрузил <a href="#/photos">фото профиля</a>.</li>' +
+      '</ul>';
+    var personal =
+      '<button type="button" class="pane-h" aria-expanded="' + (open.personal ? "true" : "false") + '" aria-controls="pane-personal" data-pane="personal"><span class="tw" aria-hidden="true"></span>Личная информация<span class="sp"><a href="#/edit">edit</a></span></button>' +
+      '<dl class="info-grid" id="pane-personal"' + (open.personal ? "" : " hidden") + '>' +
+        '<dt>Политические взгляды:</dt><dd>' + esc(state.accountForm.politics || "Не указано") + '</dd>' +
+        '<dt>Интересы:</dt><dd>' + esc(p.interests || "Не указано") + '</dd>' +
+        '<dt>Любимая музыка:</dt><dd>' + esc(p.music || "Не указано") + '</dd>' +
+        '<dt>Любимые ТВ-шоу:</dt><dd>' + esc(p.tv || "Не указано") + '</dd>' +
+        '<dt>Любимые фильмы:</dt><dd>' + esc(p.movies || "Не указано") + '</dd>' +
+        '<dt>Любимые цитаты:</dt><dd>' + esc(p.quotes || "Не указано") + '</dd>' +
+      '</dl>';
+    var status =
+      '<div class="info-grid" style="margin:0 0 8px;grid-template-columns:86px 1fr"><dt style="color:#111;font-weight:bold">Статус:</dt><dd><span id="status-text">' + esc(state.status) + '</span></dd></div>';
+    var stAt = state.statusAt === "только что" ? state.statusAt : "обновлён " + state.statusAt;
+    var left =
+      '<div class="prof-left">' +
+        '<img class="profile-photo" src="' + A.portrait + '" alt="Фото профиля" width="448" height="676">' +
+        links +
+      '</div>';
+    var right =
+      '<div class="prof-right">' +
+        profileHeader({ person: ME, owner: true }) +
+        mini + personal +
+        '<div class="status-box" style="margin:12px 0 0">' +
+          status +
+          '<form class="status-form" id="status-form" novalidate>' +
+            '<label class="sr" for="status-input">Новый статус</label>' +
+            '<input id="status-input" name="status" type="text" maxlength="80" placeholder="Что вы сейчас слушаете или делаете?" value="' + esc(state.status) + '" autocomplete="off">' +
+            '<button type="submit" class="btn">Обновить статус</button>' +
+          '</form>' +
+          '<p class="hint" id="status-hint" role="alert"></p>' +
+          '<p style="margin:4px 0 0;font-size:11px;color:#6a7590">' + esc(stAt) + '</p>' +
+        '</div>' +
+        wallBlock() +
+      '</div>';
+    return '<div class="bar bar-row"><span>Profile: это вы</span><span class="act">VibeLink</span></div>' +
+      '<div class="prof-cols">' + left + right + '</div>' +
+      '<div class="bar" style="margin-top:16px">Друзья <small>(' + state.friends.length + ')</small> <span class="act" style="float:right"><a href="#/friends">Все люди →</a></span></div>' +
+      friendsGrid(state.friends.map(function (id) { return BY_ID[id]; }).filter(Boolean), { noRemove: false });
+  }
+
+  function friendsGrid(list, opt) {
+    opt = opt || {};
+    if (!list.length) return '<div class="empty">Здесь пока никого. Загляните в раздел «Друзья», чтобы найти людей.</div>';
+    return '<ul class="tiles">' + list.map(function (p) {
+      var isFriend = state.friends.indexOf(p.id) >= 0;
+      var isIn = state.incoming.indexOf(p.id) >= 0;
+      return '<li class="tile">' +
+        '<a class="tile-btn" href="' + profileUrl(p) + '" aria-label="Открыть профиль: ' + esc(p.name) + '">' +
+          '<span class="ava">' + avatar(p, "big") + '</span>' +
+          '<span class="tile-name">' + esc(p.name) + '</span>' +
+          '<span class="tile-meta">' + esc(opt.meta ? opt.meta(p) : displayLine(p)) + '</span>' +
+        '</a>' +
+        '<div class="tile-actions">' +
+          (isFriend && !opt.noRemove
+            ? '<button type="button" class="btn-plain" data-action="remove-friend" data-id="' + p.id + '">Удалить</button>'
+            : (!isFriend && isIn
+              ? '<button type="button" class="btn-plain" data-action="accept" data-id="' + p.id + '">Принять</button>'
+              : (!isFriend ? '<button type="button" class="btn-plain" data-action="add-friend" data-id="' + p.id + '">Добавить</button>' : '<button type="button" class="btn-plain" data-action="msg" data-id="' + p.id + '">Сообщение</button>'))) +
+        '</div>' +
+      '</li>';
+    }).join("") + '</ul>';
+  }
+
+  function viewUser(route) {
+    var p = BY_ID[route.id];
+    if (!p || p.id === "me") { setFlash("Такой страницы нет. Вы открыли свой профиль."); go("#/profile"); return ""; }
+    state.tab = "user"; state.blockTitle = p.name;
+    var isFriend = state.friends.indexOf(p.id) >= 0;
+    var isIn = state.incoming.indexOf(p.id) >= 0;
+    var links = '<ul class="profile-links">' +
+      '<li><a href="#/messages/' + encodeURIComponent(p.id) + '" data-action="msg" data-id="' + p.id + '">Send a Message</a></li>' +
+      '<li>' + (isFriend
+        ? '<a href="#/user/' + p.id + '" data-action="remove-friend" data-id="' + p.id + '">Remove from My Friends</a>'
+        : (isIn
+          ? '<a href="#/user/' + p.id + '" data-action="accept" data-id="' + p.id + '">Accept Friend Request</a> · <a href="#/user/' + p.id + '" data-action="decline" data-id="' + p.id + '">Decline</a>'
+          : '<a href="#/user/' + p.id + '" data-action="add-friend" data-id="' + p.id + '">Add to My Friends</a>')) + '</li>' +
+      '</ul>';
+    var mutual = state.friends.filter(function (id) { return id !== p.id; }).slice(0, 3);
+    var left =
+      '<div class="prof-left">' +
+        '<div class="ava profile-photo" role="img" aria-label="Аватар: ' + esc(p.name) + '">' + avatar(p, "big") + '</div>' +
+        links +
+      '</div>';
+    var right =
+      '<div class="prof-right">' +
+        profileHeader({ person: p, owner: false }) +
+        '<div class="pane-h"><span class="tw" aria-hidden="true"></span>Сейчас</div>' +
+        '<p style="margin:0 4px 8px;font-size:12.5px">' + esc(p.status) + '</p>' +
+        '<div class="pane-h"><span class="tw" aria-hidden="true"></span>Личная информация</div>' +
+        '<dl class="info-grid">' +
+          '<dt>Интересы:</dt><dd>' + esc(p.interests) + '</dd>' +
+          '<dt>Любимая музыка:</dt><dd>' + esc(p.music) + '</dd>' +
+          '<dt>Друзья:</dt><dd>' + (isFriend ? "В ваших друзьях" : "Пока не в друзьях") + '</dd>' +
+        '</dl>' +
+      '</div>';
+    return '<div class="bar bar-row"><span><a href="#/friends">Друзья</a> · ' + esc(p.name) + '</span><span class="act"><a href="#/profile">← Мой профиль</a></span></div>' +
+      '<div class="prof-cols">' + left + right + '</div>' +
+      (mutual.length ? '<div class="pane-h" style="margin-top:16px"><span class="tw" aria-hidden="true"></span>Общие друзья с вами <span class="sp">' + mutual.length + '</span></div>' + friendsGrid(mutual.map(function (id) { return BY_ID[id]; }), { noRemove: true, meta: function (x) { return x.city; } }) : "") +
+      '<div style="margin:12px 4px"><a href="#/friends">← Ко всем друзьям</a></div>';
+  }
+
+  /* ================= friends ================= */
+
+  function viewFriends() {
+    state.tab = "friends"; state.blockTitle = "None";
+    var q = state.friendQuery.trim().toLowerCase();
+    var filter = state.friendFilter || "all";
+    var incoming = state.incoming.filter(function (id) { return BY_ID[id]; });
+
+    function passes(p) {
+      if (filter === "friends") return state.friends.indexOf(p.id) >= 0;
+      if (filter === "in") return incoming.indexOf(p.id) >= 0;
+      if (filter === "rec") return state.friends.indexOf(p.id) < 0 && incoming.indexOf(p.id) < 0;
+      return true;
+    }
+    function matches(p) {
+      if (!q) return true;
+      return (p.name + " " + p.school + " " + p.city + " " + p.interests + " " + p.music).toLowerCase().indexOf(q) >= 0;
+    }
+    var list = PEOPLE.filter(passes).filter(matches);
+    var rec = PEOPLE.filter(function (p) { return state.friends.indexOf(p.id) < 0 && incoming.indexOf(p.id) < 0; });
+
+    var chips =
+      '<div class="chips" role="group" aria-label="Фильтр людей">' +
+        [["all", "Все люди", PEOPLE.length], ["friends", "Мои друзья", state.friends.length], ["in", "Входящие заявки", incoming.length], ["rec", "Друзья друзей", rec.length]].map(function (c) {
+          return '<button type="button" class="chip" data-filter="' + c[0] + '" aria-pressed="' + (filter === c[0] ? "true" : "false") + '">' + c[1] + ' <b>' + c[2] + '</b></button>';
+        }).join("") +
+      '</div>';
+
+    var searchForm =
+      '<form class="status-form" id="people-search" style="padding:0 4px 12px" novalidate>' +
+        '<label class="sr" for="people-q">Поиск людей</label>' +
+        '<input id="people-q" name="q" type="search" placeholder="Имя, учёба, город или интерес" value="' + esc(state.friendQuery) + '">' +
+        '<button type="submit" class="btn">Найти</button>' +
+        (state.friendQuery ? '<button type="button" class="btn-plain" data-action="clear-search">Сбросить</button>' : "") +
+      '</form>';
+
+    var incomingBlock = "";
+    if (incoming.length && filter === "all") {
+      incomingBlock = '<div class="pane-h"><span class="tw" aria-hidden="true"></span>Хотят добавить вас в друзья <span class="sp">' + incoming.length + '</span></div>' +
+        '<ul class="rows">' + incoming.map(function (id) {
+          var p = BY_ID[id];
+          return '<li class="row" data-open="' + p.id + '">' +
+            '<span class="ava">' + avatar(p, "big") + '</span>' +
+            '<span class="rt"><b>' + esc(p.name) + '</b><span>' + esc(displayLine(p)) + '</span></span>' +
+            '<a class="btn-plain" href="' + profileUrl(p) + '">Профиль</a>' +
+            '<button type="button" class="btn-plain" data-action="accept" data-id="' + p.id + '">Принять</button>' +
+            '<button type="button" class="btn-plain" data-action="decline" data-id="' + p.id + '">Отклонить</button>' +
+          '</li>';
+        }).join("") + '</ul>';
+    }
+
+    var emptyText = "По запросу «" + esc(state.friendQuery) + "» никого нет. Попробуйте другое имя или сбросьте поиск.";
+    if (!state.friendQuery) {
+      emptyText = filter === "in" ? "Входящих заявок нет." : (filter === "friends" ? "В друзьях пока никого нет. Найдите людей в каталоге и добавьте их." : (filter === "rec" ? "Вы уже отправили заявки всем в демо-каталоге." : "Здесь пока никого."));
+    }
+    var sectionTitle = filter === "rec" ? "Друзья друзей" : (filter === "friends" ? "Мои друзья" : (filter === "in" ? "Входящие заявки" : "Люди VibeLink"));
+
+    return '<div class="bar bar-row"><span>Друзья</span><span class="act">Мой профиль: <a href="#/profile">' + esc(ME.first) + '</a></span></div>' +
+      '<div class="pane-h"><span class="tw" aria-hidden="true"></span>Поиск людей <span class="sp">' + PEOPLE.length + ' в демо-каталоге</span></div>' +
+      searchForm + chips +
+      (incomingBlock ? incomingBlock : "") +
+      '<div class="pane-h"><span class="tw" aria-hidden="true"></span>' + sectionTitle + ' <span class="sp">Показано: ' + list.length + '</span></div>' +
+      (list.length
+        ? friendsGrid(list, { meta: function (p) { return (state.friends.indexOf(p.id) >= 0 ? "в друзьях · " : (incoming.indexOf(p.id) >= 0 ? "хочет дружить · " : "")) + displayLine(p); } })
+        : '<div class="empty">' + emptyText + '</div>');
+  }
+
+  function viewFriendReq() {
+    state.tab = "friends"; state.blockTitle = "None";
+    state.friendFilter = "rec";
+    return viewFriends();
+  }
+
+  /* ================= messages ================= */
+
+  function viewMessages(route) {
+    state.tab = "messages"; state.blockTitle = "None";
+    if (route && route.id) {
+      var pid = route.id;
+      if (!BY_ID[pid]) { setFlash("Такого пользователя нет."); go("#/messages"); return ""; }
+      var th = state.threads.filter(function (t) { return t.with === pid; })[0];
+      if (!th) {
+        th = { id: "t" + (state.nextId++), with: pid, unread: 0, messages: [] };
+        state.threads.unshift(th);
+      }
+      state.activeThread = th.id; th.unread = 0; save();
+    }
+    if (!state.threads.length) {
+      return '<div class="bar">Сообщения</div><div class="empty">Писем пока нет. Откройте чей-нибудь профиль и нажмите «Send a Message».</div>' +
+        '<div style="margin:0 4px"><a href="#/friends">Найти людей →</a></div>';
+    }
+    var active = state.threads.filter(function (t) { return t.id === state.activeThread; })[0] || state.threads[0];
+    state.activeThread = active.id;
+    var list = state.threads.map(function (t) {
+      var p = BY_ID[t.with]; if (!p) return "";
+      var last = t.messages[t.messages.length - 1];
+      return '<button type="button" class="msg-item" data-open-thread="' + t.id + '" aria-current="' + (t.id === active.id ? "true" : "false") + '">' +
+        '<b>' + esc(p.name) + '</b>' +
+        '<span><span class="' + (t.unread ? "un" : "") + '">' + esc(last ? (last.me ? "Вы: " : "") + last.text : "Нет сообщений") + '</span><span>' + esc(last ? last.t : "") + '</span></span>' +
+      '</button>';
+    }).join("");
+    var ap = BY_ID[active.with];
+    var thread = active.messages.length
+      ? '<ul class="thread" id="thread">' + active.messages.map(function (m) {
+          var from = m.me ? ME : ap;
+          return '<li' + (m.me ? ' class="me"' : "") + '><div class="from"><a href="' + (m.me ? "#/profile" : "#/user/" + ap.id) + '">' + esc(m.me ? ME.first : ap.name) + '</a><span>' + esc(m.t) + '</span></div><p>' + esc(m.text) + '</p></li>';
+        }).join("") + '</ul>'
+      : '<div class="empty" style="margin-left:0">Сообщений ещё нет — напишите первым.</div>';
+    return '<div class="bar bar-row"><span>Сообщения</span><span class="act">Непрочитанных: ' + unreadTotal() + '</span></div>' +
+      '<div class="msg-grid">' +
+        '<div class="msg-list" aria-label="Диалоги">' + list + '</div>' +
+        '<div class="msg-read">' +
+          '<div class="pane-h" style="margin-top:0"><span class="tw" aria-hidden="true"></span>Диалог: ' + esc(ap.name) + ' <span class="sp"><a href="' + profileUrl(ap) + '">профиль</a></span></div>' +
+          thread +
+          '<form class="reply" id="reply-form" novalidate>' +
+            '<label class="sr" for="reply-input">Текст сообщения для ' + esc(ap.name) + '</label>' +
+            '<input id="reply-input" name="text" type="text" maxlength="500" placeholder="Написать ответ…" autocomplete="off" data-autofocus>' +
+            '<button type="submit" class="btn">Отправить</button>' +
+          '</form>' +
+          '<p class="hint" id="reply-hint" role="alert"></p>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ================= photos ================= */
+
+  function viewPhotos() {
+    state.tab = "photos"; state.blockTitle = "None";
+    var mine = '<ul class="gallery">' +
+      '<li><figure>' +
+        '<span class="ava"><img class="avatar-img" src="' + A.portrait + '" alt="Основное фото профиля"></span>' +
+        '<figcaption>Фото профиля · 448×676</figcaption>' +
+      '</figure></li>' +
+      state.photos.map(function (ph) {
+        return '<li><figure>' +
+          '<span class="ava"><img src="' + ph.src + '" alt="' + esc(ph.name || "Загруженное фото") + '"></span>' +
+          '<figcaption>' + esc(ph.name || "Фото") + ' · <button type="button" class="btn-link" data-action="del-photo" data-id="' + ph.id + '">удалить</button></figcaption>' +
+        '</figure></li>';
+      }).join("") +
+      '</ul>';
+    return '<div class="bar bar-row"><span>Мои фото</span><span class="act">' + (state.photos.length + 1) + ' фото</span></div>' +
+      '<div class="upload">' +
+        '<label class="btn file-btn">Загрузить фото<input type="file" id="photo-upload" accept="image/*" aria-label="Загрузить фото с компьютера"></label>' +
+        '<span>JPG или PNG до 2,5 МБ — фото добавится в этот блокнот в браузере.</span>' +
+      '</div>' +
+      '<p class="hint" id="photo-hint" role="alert" style="margin:0 4px 8px"></p>' +
+      '<div class="pane-h"><span class="tw" aria-hidden="true"></span>Мои фото</div>' + mine +
+      '<div class="pane-h"><span class="tw" aria-hidden="true"></span>Фото профиля</div>' +
+      '<ul class="gallery"><li><figure><span class="ava"><img class="avatar-img" src="' + A.thumb + '" alt="Аватар для миниатюр"></span><figcaption>Миниатюра 240×240</figcaption></figure></li></ul>';
+  }
+
+  /* ================= account / edit / privacy / about / notes ================= */
+
+  function fieldRow(id, label, value, extra) {
+    return '<label for="' + id + '">' + label + (extra ? ' <small>' + extra + '</small>' : '') + '</label>' +
+      '<input id="' + id + '" name="' + id + '" type="text" value="' + esc(value) + '"' + (extra ? ' autocomplete="off"' : "") + '>';
+  }
+
+  function viewAccount() {
+    state.tab = "account"; state.blockTitle = "None";
+    var f = state.accountForm;
+    return '<div class="bar bar-row"><span>Мой аккаунт</span><span class="act"><a href="#/profile">Открыть профиль</a></span></div>' +
+      '<form id="account-form" novalidate>' +
+        '<div class="pane-h"><span class="tw" aria-hidden="true"></span>Основные данные</div>' +
+        '<div class="form-grid">' +
+          '<label>Имя</label><span>' + esc(ME.first) + '</span>' +
+          '<label>Email</label><span>' + esc(ME.email) + '</span>' +
+          fieldRow("a-seek", "Интересуется", f.interested, "видно в профиле") +
+          fieldRow("a-politics", "Политические взгляды", f.politics, "видно в профиле") +
+          fieldRow("a-aim", "AIM-имя", ME.aim) +
+          fieldRow("a-mobile", "Мобильный", ME.mobile, "можно оставить пустым") +
+          fieldRow("a-city", "Город", ME.city) +
+        '</div>' +
+        '<div class="form-foot"><button type="submit" class="btn">Сохранить</button><span class="hint" id="account-hint" role="alert"></span></div>' +
+      '</form>' +
+      '<div class="pane-h" style="margin-top:16px"><span class="tw" aria-hidden="true"></span>Данные демо-версии</div>' +
+      '<div style="padding:0 4px;font-size:12px;color:#44506b">' +
+        '<p style="margin:0 0 6px">Всё, что вы меняете, хранится только в этом браузере (localStorage). Сервера и регистрации по-настоящему нет' + (storeOK ? "." : " — в этой среде сохранение недоступно, данные сбросятся после перезагрузки.") + '</p>' +
+        '<button type="button" class="btn-plain" data-action="reset-demo">Сбросить демо-данные</button>' +
+      '</div>';
+  }
+
+  function viewEdit() {
+    state.tab = "account"; state.blockTitle = "None";
+    return '<div class="bar bar-row"><span>Edit My Profile</span><span class="act"><a href="#/profile">← Вернуться в профиль</a></span></div>' +
+      '<form id="edit-form" novalidate>' +
+        '<div class="pane-h"><span class="tw" aria-hidden="true"></span>Личная информация</div>' +
+        '<div class="form-grid">' +
+          fieldRow("e-city", "Город", ME.city) +
+          fieldRow("e-interests", "Интересы", ME.interests) +
+          fieldRow("e-music", "Любимая музыка", ME.music) +
+          fieldRow("e-tv", "Любимые ТВ-шоу", ME.tv) +
+          fieldRow("e-movies", "Любимые фильмы", ME.movies) +
+          fieldRow("e-quotes", "Любимые цитаты", ME.quotes) +
+        '</div>' +
+        '<div class="form-foot"><button type="submit" class="btn">Сохранить изменения</button><span class="hint" id="edit-hint" role="alert"></span></div>' +
+      '</form>' +
+      '<div class="about-copy" style="margin-top:14px;font-size:12px;color:#44506b">Фото меняется в разделе <a href="#/photos">Мои фото</a>. Пол, интересы и AIM — в <a href="#/account">Моём аккаунте</a>.</div>';
+  }
+
+  function viewPrivacy() {
+    state.tab = "privacy"; state.blockTitle = "None";
+    var pv = state.privacy;
+    var sel = function (id, label, val, opts) {
+      return '<label for="' + id + '">' + label + '</label><select id="' + id + '" name="' + id + '">' +
+        opts.map(function (o) { return '<option value="' + o[0] + '"' + (val === o[0] ? " selected" : "") + '>' + o[1] + '</option>'; }).join("") + '</select>';
+    };
+    return '<div class="bar bar-row"><span>Приватность</span><span class="act"><a href="#/profile">Открыть профиль</a></span></div>' +
+      '<form id="privacy-form" novalidate>' +
+        '<div class="pane-h"><span class="tw" aria-hidden="true"></span>Кто может видеть ваш профиль</div>' +
+        '<div class="form-grid">' +
+          sel("p-search", "Находить меня в поиске", pv.searchable ? "yes" : "no", [["yes", "Можно всем"], ["no", "Никто"]]) +
+          sel("p-wall", "Видеть мой статус", pv.wall, [["everyone", "Все"], ["friends", "Только друзья"], ["me", "Только я"]]) +
+          sel("p-email", "Показывать Email в профиле", pv.emailNote ? "yes" : "no", [["yes", "Да"], ["no", "Нет"]]) +
+        '</div>' +
+        '<div class="form-foot"><button type="submit" class="btn">Сохранить настройки</button><span class="hint" id="privacy-hint" role="alert"></span></div>' +
+      '</form>' +
+      '<div class="about-copy" style="margin-top:14px;font-size:12px;color:#44506b">В демо-версии настройки сохраняются на этом устройстве. Реальной проверки прав нет: другие люди на сайт зайти не смогут.</div>' +
+      '<div style="margin:14px 6px 0;font-size:12px"><a href="#/profile">В профиль →</a></div>';
+  }
+
+  function viewAbout() {
+    if (state.auth) {
+      state.tab = "about"; state.blockTitle = "None";
+      return '<div class="bar bar-row"><span>О проекте VibeLink</span><span class="act"><a href="#/profile">← Мой профиль</a></span></div>' + aboutBody();
+    }
+    return aboutBody();
+  }
+  function aboutBody() {
+    return '<div class="bar">О проекте VibeLink</div>' +
+      '<div class="about-copy">' +
+        '<p>VibeLink — первая версия социальной сети в духе TheFacebook 2004 года. Синий верхний бар, серые панели, страница профиля с фото слева и мини-лентой, друзья, фото и сообщения — всё как в раннем вебе.</p>' +
+        '<h3>Чем отличается</h3>' +
+        '<ul><li>В шапке — синий знак V, эмблема VibeLink; портрет владельца остался только в профиле.</li>' +
+        '<li>Интерфейс на русском, но классические подписи вроде «Mini-feed» и «Edit My Profile» оставлены.</li>' +
+        '<li>Всё работает одним HTML-файлом, без интернета и без сервера.</li></ul>' +
+        '<h3>Что работает</h3>' +
+        '<ul><li>Вход по демо-почте и регистрация (создаёт профиль на этом устройстве).</li>' +
+        '<li>Профиль: мини-лента, личная информация, статус, стена.</li>' +
+        '<li>Друзья: поиск, фильтры, входящие заявки, добавление и удаление.</li>' +
+        '<li>Сообщения: диалоги, отправка ответов, счётчик непрочитанных.</li>' +
+        '<li>Фото: загрузка с компьютера, удаление, значок профиля.</li>' +
+        '<li>Аккаунт, редактирование профиля, настройки приватности.</li></ul>' +
+        '<h3>Чего пока нет</h3>' +
+        '<p>Настоящей регистрации, других пользователей в сети, групп, событий и заметок. Люди, переписка и адреса — вымышленные.</p>' +
+      '</div>' +
+      (!state.auth ? '<div class="panel-actions"><a class="btn" href="#/" data-action="login-focus">Ко входу</a></div>' : "") +
+      '<div style="margin:14px 6px 0;font-size:12px"><a href="#/profile">В профиль →</a></div>';
+  }
+
+  function viewNotes() {
+    state.tab = "notes"; state.blockTitle = "None";
+    return '<div class="bar bar-row"><span>Мои заметки</span><span class="act"><a href="#/profile">В профиль</a></span></div>' +
+      '<div class="empty">Заметок пока нет. Блокнот заметок появится во второй версии VibeLink.</div>';
+  }
+
+  /* ================= actions ================= */
+
+  function login(email, pass) {
+    var e = (email || "").trim().toLowerCase();
+    if (!e || !pass) return "Введите email и пароль.";
+    if (e !== ME.email.toLowerCase() || pass !== ME.pass) return "Неверный email или пароль. Забыли? Нажмите «Регистрация» — новый аккаунт создаётся за минуту.";
+    state.auth = true; state.tab = "profile"; state.statusLog = state.statusLog || [];
+    save();
+    setFlash("Вы вошли как " + ME.first + ".");
+    go("#/profile");
+    return "";
+  }
+
+  function go(hash) {
+    memHash = null;
+    try { if (location.hash !== hash) location.hash = hash; } catch (e) {}
+    if (location.hash !== hash) memHash = hash;
+    render();
+  }
+
+  var extraForms = {};
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest ? ev.target.closest("button, a, .row") : null;
+    if (!t) return;
+    if (t.closest("#modal")) {
+      var mid = t.getAttribute("data-modal");
+      if (mid === "no") { closeModal(); return; }
+      if (mid === "yes") {
+        var m = document.getElementById("modal"), fn = m._onYes;
+        m._onYes = null;
+        setTimeout(function () { closeModal(); if (fn) fn(); }, 0);
+        return;
+      }
+      if (t.id === "modal-x") { closeModal(); return; }
+      var action = t.getAttribute("data-action");
+      if (action) { if (t.tagName === "A") ev.preventDefault(); handleAction(action, t, ev); }
+      return;
+    }
+    var nls = t.getAttribute("data-nls");
+    if (nls) {
+      ev.preventDefault();
+      if (nls === "notes" || nls === "addnotes") { state.tab = "notes"; setFlash("Заметки появятся во второй версии VibeLink."); go("#/notes"); }
+      else go("#/" + nls);
+      return;
+    }
+    var goto = t.getAttribute("data-goto");
+    if (goto && t.tagName === "BUTTON") { go("#/" + goto); return; }
+    var action = t.getAttribute("data-action");
+    if (action) {
+      if (t.tagName === "A") { ev.preventDefault(); }
+      handleAction(action, t, ev);
+      return;
+    }
+    var pane = t.getAttribute("data-pane");
+    if (pane && t.classList.contains("pane-h")) {
+      state.openPanes[pane] = !state.openPanes[pane];
+      save(); render(); return;
+    }
+    var flt = t.getAttribute("data-filter");
+    if (flt) { state.friendFilter = flt; render(); return; }
+    var thr = t.getAttribute("data-open-thread");
+    if (thr) {
+      state.activeThread = thr;
+      var th = state.threads.filter(function (x) { return x.id === thr; })[0];
+      if (th) th.unread = 0;
+      save(); render(); return;
+    }
+    if (t.classList.contains("row") && t.getAttribute("data-open")) {
+      go("#/user/" + t.getAttribute("data-open")); return;
+    }
+    if (t.tagName === "A") {
+      var href = t.getAttribute("href") || "";
+      if (href.indexOf("#/") === 0) { ev.preventDefault(); go(href); }
+      return;
+    }
+  });
+
+  function handleAction(action, el, ev) {
+    var id = el.getAttribute("data-id");
+    if (action === "do-register") { if (ev && ev.preventDefault) ev.preventDefault(); submitRegister(); return; }
+    if (action === "logout") { if (ev && ev.preventDefault) ev.preventDefault(); state.auth = false; viewReset(); save(); flash = ""; go("#/"); return; }
+    if (action === "dismiss-flash") { flash = ""; render(); return; }
+    if (action === "register") { openRegister(); return; }
+    if (action === "login-focus") {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      flash = "";
+      if (state.auth || currentRoute().name !== "welcome") go("#/");
+      var email = document.getElementById("li-email"); if (email) email.focus();
+      return;
+    }
+    if (action === "badge") { openBadge(); return; }
+    if (action === "close-modal") { closeModal(); return; }
+    if (action === "clear-search") { state.friendQuery = ""; flash = ""; render(); return; }
+    if (action === "add-friend") {
+      if (state.friends.indexOf(id) < 0 && state.incoming.indexOf(id) >= 0) {
+        state.incoming = state.incoming.filter(function (x) { return x !== id; });
+      }
+      if (state.friends.indexOf(id) < 0) state.friends.push(id);
+      setFlash(BY_ID[id].name + " теперь у вас в друзьях."); save(); render(); return;
+    }
+    if (action === "accept") {
+      state.incoming = state.incoming.filter(function (x) { return x !== id; });
+      if (state.friends.indexOf(id) < 0) state.friends.push(id);
+      setFlash("Вы приняли заявку от " + BY_ID[id].name + "."); save(); render(); return;
+    }
+    if (action === "decline") {
+      state.incoming = state.incoming.filter(function (x) { return x !== id; });
+      setFlash("Заявка от " + BY_ID[id].name + " отклонена."); save(); render(); return;
+    }
+    if (action === "remove-friend") {
+      state.friends = state.friends.filter(function (x) { return x !== id; });
+      openConfirm("Удалить из друзей?", "Удалить " + BY_ID[id].name + " из друзей?", function () {
+        setFlash(BY_ID[id].name + " удалён(а) из друзей.");
+        state.blockTitle = "None";
+        save();
+        if (state.tab === "user") go("#/friends"); else render();
+      });
+      return;
+    }
+    if (action === "msg") {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      if (state.tab === "messages") {
+        var ex = state.threads.filter(function (th) { return th.with === id; })[0];
+        if (ex) { state.activeThread = ex.id; ex.unread = 0; save(); render(); }
+        else { go("#/messages/" + id); }
+      } else {
+        state.tab = "messages"; save();
+        go("#/messages/" + id);
+      }
+      return;
+    }
+    if (action === "del-photo") {
+      openConfirm("Удалить фото?", "Фото пропадёт из «Моих фото». Отменить нельзя.", function () { removePhoto(id); });
+      return;
+    }
+    if (action === "reset-demo") {
+      openConfirm("Сбросить демо-данные?", "Профиль, друзья, сообщения и фото вернутся к начальному состоянию. Отменить нельзя.", function () {
+        state = seed(); state.auth = true; save();
+        setFlash("Демо-данные сброшены.");
+        go("#/profile");
+      });
+      return;
+    }
+  }
+
+  function openModal(title, body, focusSel) {
+    var m = document.getElementById("modal");
+    document.getElementById("modal-title").textContent = title;
+    document.getElementById("modal-body").innerHTML = body;
+    m.hidden = false;
+    m.style.display = "grid";
+    m._onYes = null;
+    var first = (focusSel && m.querySelector(focusSel)) || m.querySelector("#modal-body input, #modal-body button, #modal-body select, #modal-body textarea") || m.querySelector("#modal-x");
+    if (first) { try { first.focus(); } catch (e) {} }
+  }
+  function closeModal() {
+    var m = document.getElementById("modal");
+    m.hidden = true; m.style.display = "none"; m._onYes = null;
+    document.getElementById("modal-body").innerHTML = "";
+    document.getElementById("modal-title").textContent = "";
+  }
+  function openConfirm(title, text, onYes) {
+    openModal(title, '<p style="margin:0 0 12px;font-size:13px" id="confirm-text">' + esc(text) + '</p>' +
+      '<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn-plain" data-modal="no">Отмена</button><button type="button" class="btn" data-modal="yes">Да, продолжить</button></div>', "[data-modal='no']");
+  document.getElementById("modal")._onYes = onYes;
+  }
+
+  document.getElementById("modal").addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (t.id === "modal-x" || t.getAttribute("data-modal") === "no") { closeModal(); return; }
+    if (t.getAttribute("data-modal") === "yes") {
+      var fn = this._onYes;
+      this._onYes = null;
+      setTimeout(function () { closeModal(); if (fn) fn(); }, 0);
+    }
+  });
+
+  function openRegister() {
+    openModal("Регистрация во VibeLink",
+      '<form id="reg-form" novalidate>' +
+        '<p style="margin:0 0 10px;font-size:12px;color:#44506b">Демо-регистрация: аккаунт создаётся только на этом устройстве, без сервера.</p>' +
+        '<div class="form-grid" style="padding:0;grid-template-columns:110px minmax(0,1fr)">' +
+          '<label for="r-first">Имя</label><input id="r-first" name="first" type="text" placeholder="Например, Иван" value="' + esc(ME.first) + '">' +
+          '<label for="r-email">Email</label><input id="r-email" name="email" type="email" placeholder="you@example.su" value="' + esc(ME.email) + '">' +
+          '<label for="r-pass">Пароль</label><input id="r-pass" name="pass" type="password" placeholder="не короче 4 символов" value="">' +
+        '</div>' +
+        '<p class="hint" id="reg-hint" role="alert" style="margin-top:8px"></p>' +
+        '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button type="button" class="btn-plain" data-modal="no">Отмена</button><button type="button" class="btn" data-action="do-register">Зарегистрироваться</button></div>' +
+      '</form>');
+  }
+
+  function submitRegister() {
+    var fFirst = document.getElementById("r-first"), fEmail = document.getElementById("r-email"), fPass = document.getElementById("r-pass"), hint = document.getElementById("reg-hint");
+    if (!fFirst || !fEmail || !fPass) return;
+    var first = fFirst.value.trim();
+    var email = fEmail.value.trim();
+    var pass = fPass.value;
+    var bad = first.length < 2 ? "Введите имя (минимум 2 буквы)." : (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "Введите корректный email." : (pass.length < 4 ? "Пароль — минимум 4 символа." : ""));
+    fFirst.setAttribute("aria-invalid", first.length < 2 ? "true" : "false");
+    fEmail.setAttribute("aria-invalid", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "false" : "true");
+    fPass.setAttribute("aria-invalid", pass.length < 4 ? "true" : "false");
+    hint.textContent = bad;
+    if (bad) { (first.length < 2 ? fFirst : (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? fEmail : fPass)).focus(); return; }
+    ME.first = first; ME.email = email; ME.pass = pass;
+    state.auth = true; state.tab = "profile";
+    save();
+    closeModal();
+    setFlash("Аккаунт создан. Добро пожаловать во VibeLink, " + ME.first + "!");
+    go("#/profile");
+  }
+
+  function openBadge() {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="120" viewBox="0 0 420 120">' +
+      '<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2ecff"/><stop offset=".5" stop-color="#a9c1ec"/><stop offset="1" stop-color="#5f83c7"/></linearGradient></defs>' +
+      '<rect width="420" height="120" fill="#fff"/><rect x="0" y="0" width="420" height="120" fill="url(#b)"/>' +
+      '<rect x="8" y="8" width="104" height="104" fill="#f4f8ff"/><rect x="8" y="8" width="104" height="104" fill="none" stroke="#1f356b" stroke-width="2"/>' +
+      '<path d="M28 32L60 90L92 32" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".55" transform="translate(2 3)"/>' +
+      '<path d="M28 32L60 90L92 32" fill="none" stroke="#3b5998" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M28 32L60 90L92 32" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1.5 -1.5)"/>' +
+      '<text x="138" y="54" font-family="Georgia,serif" font-size="32" font-weight="bold" fill="#1f3a73">VibeLink</text>' +
+      '<text x="140" y="80" font-family="Verdana,sans-serif" font-size="13" fill="#2f4a85">' + esc(ME.first) + ' · мой профиль</text>' +
+      '<text x="140" y="100" font-family="Verdana,sans-serif" font-size="11" fill="#3d5b9b">VibeLink · 2004 spirit</text>' +
+      '</svg>';
+    openModal("Profile Badge",
+      '<p style="margin:0 0 10px;font-size:12px;color:#44506b">Значок вашего профиля с логотипом VibeLink. Нажмите на картинку, чтобы сохранить PNG.</p>' +
+      '<div id="badge-wrap" style="border:1px solid #9aa8c4;padding:6px;background:#f6f8fd">' + svg + '</div>' +
+      '<div style="display:flex;justify-content:flex-end;margin-top:10px"><button type="button" class="btn-plain" data-modal="no">Закрыть</button></div>', "#badge-wrap");
+    var bw = document.getElementById("badge-wrap");
+    bw.setAttribute("role", "button"); bw.setAttribute("tabindex", "0"); bw.setAttribute("aria-label", "Сохранить значок профиля как PNG");
+    function saveBadge() {
+      var img = new Image();
+      var url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
+      img.onload = function () {
+        var c = document.createElement("canvas"); c.width = 840; c.height = 240;
+        var x = c.getContext("2d"); x.drawImage(img, 0, 0, 840, 240);
+        URL.revokeObjectURL(url);
+        try {
+          var a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = "vibelink-badge.png";
+          document.body.appendChild(a); a.click(); a.remove();
+        } catch (e) {}
+      };
+      img.src = url;
+    }
+    bw.addEventListener("click", saveBadge);
+    bw.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); saveBadge(); } });
+  }
+
+  function removePhoto(id) {
+    state.photos = state.photos.filter(function (p) { return p.id !== id; });
+    setFlash("Фото удалено."); save(); render();
+  }
+
+  /* ================= form submits ================= */
+
+  document.addEventListener("submit", function (ev) {
+    var f = ev.target;
+    if (!f || f.nodeType !== 1) return;
+    ev.preventDefault();
+    if (f.id === "reg-form") { submitRegister(); return; }
+    var id = f.id;
+    if (id === "login-form") {
+      var em = document.getElementById("li-email"), pw = document.getElementById("li-pass"), msg = document.getElementById("login-msg");
+      var err = login(em.value, pw.value);
+      em.setAttribute("aria-invalid", err && !em.value.trim() ? "true" : "false");
+      pw.setAttribute("aria-invalid", err && em.value.trim() ? "true" : "false");
+      msg.textContent = err;
+      if (err) { (em.value.trim() ? pw : em).focus(); }
+      return;
+    }
+    if (id === "wall-form") {
+      ev.preventDefault();
+      var wi = document.getElementById("wall-input"), wh = document.getElementById("wall-hint");
+      var wv = wi.value.replace(/\s+/g, " ").trim();
+      if (wv.length < 2) { wi.setAttribute("aria-invalid", "true"); wh.textContent = "Запись не может быть пустой — напишите хотя бы пару слов."; wi.focus(); return; }
+      if (wv.length > 140) { wi.setAttribute("aria-invalid", "true"); wh.textContent = "Слишком длинная запись: максимум 140 символов."; wi.focus(); return; }
+      state.wall.unshift({ id: "w" + (state.nextId++), from: "me", text: wv, t: "только что" });
+      setFlash("Запись добавлена на вашу стену."); save(); flash = ""; render();
+      var backW = document.getElementById("wall-input"); if (backW) backW.focus();
+      return;
+    }
+    if (id === "status-form") {
+      ev.preventDefault();
+      var input = document.getElementById("status-input"), hint = document.getElementById("status-hint");
+      var v = input.value.replace(/\s+/g, " ").trim();
+      if (v.length < 2) { input.setAttribute("aria-invalid", "true"); hint.textContent = "Статус не может быть пустым — напишите хотя бы пару слов."; input.focus(); return; }
+      if (v.length > 80) { input.setAttribute("aria-invalid", "true"); hint.textContent = "Слишком длинно: максимум 80 символов."; input.focus(); return; }
+      input.removeAttribute("aria-invalid"); hint.textContent = "";
+      state.status = v; state.statusAt = "только что";
+      state.statusLog.unshift("«" + v + "» — только что");
+      setFlash("Статус обновлён."); save(); render();
+      return;
+    }
+    if (id === "side-search-form") {
+      ev.preventDefault();
+      state.friendQuery = (document.querySelector("[data-side-search]") || {}).value || "";
+      if (state.tab !== "friends") { state.tab = "friends"; state.friendFilter = "all"; }
+      flash = ""; save();
+      go("#/friends");
+      var sb = document.querySelector("[data-side-search]");
+      if (sb) { sb.focus(); try { sb.setSelectionRange(sb.value.length, sb.value.length); } catch (e) {} }
+      return;
+    }
+    if (id === "people-search") {
+      ev.preventDefault();
+      state.friendQuery = document.getElementById("people-q").value.trim();
+      save(); flash = ""; render();
+      var q = document.getElementById("people-q");
+      if (q) { q.focus(); try { q.setSelectionRange(q.value.length, q.value.length); } catch (e) {} }
+      return;
+    }
+    if (id === "reply-form") {
+      ev.preventDefault();
+      var ri = document.getElementById("reply-input"), rh = document.getElementById("reply-hint");
+      var text = ri.value.replace(/\s+/g, " ").trim();
+      if (!text) { ri.setAttribute("aria-invalid", "true"); rh.textContent = "Сообщение пустое — напишите что-нибудь."; ri.focus(); return; }
+      var th = state.threads.filter(function (x) { return x.id === state.activeThread; })[0];
+      if (!th) return;
+      th.messages.push({ me: true, text: text, t: "только что" });
+      th.unread = 0; th.touched = true;
+      save(); flash = ""; render();
+      var back = document.getElementById("reply-input"); if (back) back.focus();
+      return;
+    }
+    if (id === "account-form") {
+      ev.preventDefault();
+      var form = { interested: "a-seek", politics: "a-politics", aim: "a-aim", mobile: "a-mobile", city: "a-city" };
+      var vals = {}, bad = null, hint = document.getElementById("account-hint");
+      Object.keys(form).forEach(function (k) {
+        var el = document.getElementById(form[k]);
+        vals[k] = el.value.replace(/\s+/g, " ").trim();
+        el.removeAttribute("aria-invalid");
+      });
+      if (vals.interested.length > 60) { bad = ["a-seek", "Поле «Интересуется» — до 60 символов."]; }
+      else if (vals.politics.length > 60) { bad = ["a-politics", "Поле «Политические взгляды» — до 60 символов."]; }
+      else if (vals.city.length > 60) { bad = ["a-city", "Название города — до 60 символов."]; }
+      else if (vals.aim && !/^[A-Za-z0-9_.-]{2,24}$/.test(vals.aim)) { bad = ["a-aim", "AIM-имя: 2–24 символа, латиница, цифры, точка, дефис или подчёркивание."]; }
+      else if (vals.mobile && !/^[0-9+()\-\s]{5,20}$/.test(vals.mobile)) { bad = ["a-mobile", "Мобильный: только цифры, пробелы, +, скобки и дефис (5–20 символов)."]; }
+      if (bad) {
+        hint.textContent = bad[1];
+        var be = document.getElementById(bad[0]); be.setAttribute("aria-invalid", "true"); be.focus(); return;
+      }
+      hint.textContent = "";
+      state.accountForm.interested = vals.interested;
+      state.accountForm.politics = vals.politics || "Не указано";
+      ME.aim = vals.aim; ME.mobile = vals.mobile; ME.city = vals.city;
+      setFlash("Данные аккаунта сохранены."); save(); render();
+      return;
+    }
+    if (id === "edit-form") {
+      ev.preventDefault();
+      var map = { "e-city": "city", "e-interests": "interests", "e-music": "music", "e-tv": "tv", "e-movies": "movies", "e-quotes": "quotes" };
+      var vals2 = {}, bad2 = null, hint2 = document.getElementById("edit-hint");
+      Object.keys(map).forEach(function (k) {
+        var el = document.getElementById(k); if (!el) return;
+        vals2[map[k]] = el.value.replace(/\s+/g, " ").trim(); el.removeAttribute("aria-invalid");
+      });
+      if (vals2.city.length > 60) bad2 = ["city", "Город — до 60 символов."];
+      else if (vals2.interests.length > 200) bad2 = ["interests", "«Интересы» — до 200 символов."];
+      else if (vals2.music.length > 200) bad2 = ["music", "«Любимая музыка» — до 200 символов."];
+      else if (vals2.tv.length > 120) bad2 = ["tv", "«ТВ-шоу» — до 120 символов."];
+      else if (vals2.movies.length > 120) bad2 = ["movies", "«Фильмы» — до 120 символов."];
+      else if (vals2.quotes.length > 160) bad2 = ["quotes", "«Цитаты» — до 160 символов."];
+      if (bad2) {
+        hint2.textContent = bad2[1];
+        var eb = document.getElementById("e-" + bad2[0]); if (eb) { eb.setAttribute("aria-invalid", "true"); eb.focus(); }
+        return;
+      }
+      hint2.textContent = "";
+      Object.keys(vals2).forEach(function (k) { ME[k] = vals2[k]; });
+      ME.tv = vals2.tv || "Не указано"; ME.movies = vals2.movies || "Не указано";
+      setFlash("Профиль обновлён."); save();
+      go("#/profile");
+      return;
+    }
+    if (id === "privacy-form") {
+      ev.preventDefault();
+      state.privacy = {
+        searchable: document.getElementById("p-search").value === "yes",
+        wall: document.getElementById("p-wall").value,
+        emailNote: document.getElementById("p-email").value === "yes"
+      };
+      setFlash("Настройки приватности сохранены."); save(); render();
+      return;
+    }
+  });
+
+  document.addEventListener("change", function (ev) {
+    var t = ev.target;
+    if (t && t.id === "photo-upload" && t.files && t.files[0]) {
+      var file = t.files[0], hint = document.getElementById("photo-hint");
+      if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type)) { hint.textContent = "Нужен файл JPG, PNG, WebP или GIF."; t.value = ""; return; }
+      if (file.size > 2.5 * 1024 * 1024) { hint.textContent = "Файл больше 2,5 МБ — выберите фото поменьше."; t.value = ""; return; }
+      var fr = new FileReader();
+      fr.onload = function () {
+        state.photos.unshift({ id: "ph" + (state.nextId++), name: (file.name || "Фото").slice(0, 40), src: String(fr.result) });
+        save();
+        setFlash(storeOK ? "Фото добавлено." : "Фото добавлено, но в хранилище браузера не поместилось — после перезагрузки оно пропадёт.");
+        render();
+        var nf = document.getElementById("photo-upload"); if (nf) nf.value = "";
+      };
+      fr.onerror = function () { var h = document.getElementById("photo-hint"); if (h) h.textContent = "Не удалось прочитать файл. Попробуйте другой."; };
+      fr.readAsDataURL(file);
+    }
+  });
+
+  document.addEventListener("input", function (ev) {
+    var t = ev.target;
+    if (t && t.getAttribute && t.getAttribute("data-side-search") !== null) {
+      state.friendQuery = t.value;
+      save();
+      var pq = document.getElementById("people-q");
+      if (pq && state.tab === "friends") pq.value = t.value;
+    }
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    var m = document.getElementById("modal");
+    if (ev.key === "Enter" && ev.target && ev.target.tagName === "INPUT" && !(ev.target.closest && ev.target.closest("#modal"))) {
+      var form = ev.target.form;
+      if (form && form.id && form.id !== "reg-form") {
+        var sb = form.querySelector('button[type="submit"]');
+        if (sb) { ev.preventDefault(); sb.click(); return; }
+      }
+    }
+    if (!m.hidden && ev.key === "Escape") { closeModal(); return; }
+    if (!m.hidden && ev.key === "Enter" && ev.target && ev.target.tagName === "INPUT" && ev.target.closest("#reg-form")) {
+      ev.preventDefault(); submitRegister(); return;
+    }
+    if (!m.hidden && ev.key === "Tab") {
+      var f = m.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    }
+  });
+
+  window.addEventListener("hashchange", function () {
+    memHash = null;
+    if (location.hash.indexOf("#/logout") === 0) return;
+    if (Date.now() - flashAt > 280) flash = "";
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

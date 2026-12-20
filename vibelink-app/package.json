@@ -1,0 +1,17 @@
+{
+  "name": "vibelink",
+  "version": "2.0.0",
+  "description": "VibeLink — социальная сеть с регистрацией, базой данных SQLite и лентой. Создатель: Егор Лебедев.",
+  "author": "Егор Лебедев",
+  "license": "MIT",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:no-open": "node server.js --no-open",
+    "test": "node test-api.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

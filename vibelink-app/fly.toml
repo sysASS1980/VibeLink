@@ -1,0 +1,26 @@
+# Fly.io: https://fly.io/docs/reference/configuration/
+# Создатель: Егор Лебедев.
+app = "vibelink"
+primary_region = "ams"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "3210"
+  HOST = "0.0.0.0"
+  VIBELINK_DB = "/data/vibelink.db"
+  VIBELINK_NO_OPEN = "1"
+  TRUST_PROXY = "1"
+
+[http_service]
+  internal_port = 3210
+  force_https = true
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[mounts]
+  source = "vibelink_data"
+  destination = "/data"
