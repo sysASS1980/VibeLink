@@ -658,6 +658,28 @@
     "</div>";
   }
 
+  /* ============================== статус отношений ============================== */
+
+  var RELATIONSHIP_OPTIONS = [
+    { value: "", label: "Не указан" },
+    { value: "interested", label: "Интересуюсь" },
+    { value: "not_interested", label: "Не интересуюсь" },
+    { value: "taken", label: "Есть пара" }
+  ];
+
+  function relationshipInfo(value) {
+    for (var i = 0; i < RELATIONSHIP_OPTIONS.length; i++) {
+      if (RELATIONSHIP_OPTIONS[i].value === value) return RELATIONSHIP_OPTIONS[i];
+    }
+    return RELATIONSHIP_OPTIONS[0];
+  }
+
+  function relationshipBadge(value) {
+    var info = relationshipInfo(value);
+    if (!info.value) return "";
+    return '<span class="relb relb-' + esc(info.value) + '">' + esc(info.label) + "</span>";
+  }
+
   function userCard(u, rel, searching) {
     var actions = "";
     var tag = "";
@@ -678,6 +700,7 @@
       '<a href="#/user/' + u.id + '" aria-label="Профиль: ' + esc(u.name) + '">' + avatarHTML(u, 72) + "</a>" +
       '<a class="uc-name" href="#/user/' + u.id + '">' + esc(u.name) + "</a>" +
       '<span class="uc-city">' + esc(u.city || "Город не указан") + '</span>' +
+      (relationshipBadge(u.relationship) ? '<span class="uc-rel">' + relationshipBadge(u.relationship) + "</span>" : "") +
       '<span class="pstatus' + (u.online ? " on" : "") + '" style="font-size:11.5px;color:' + (u.online ? "#2e9e4f" : "#8d949e") + '"><span class="online-dot' + (u.online ? " on" : "") + '"></span>' + (u.online ? "Web" : esc(onlineLabel(u))) + "</span>" +
       tag +
       '<div class="uc-actions">' + actions + "</div>" +
@@ -798,6 +821,9 @@
       "</div>" +
       '<div class="profile-actions">' + actions + "</div>" +
       '<div class="profile-stats"><span class="pstat"><b>' + d.friendsCount + '</b>друзей</span><span class="pstat"><b>' + d.postsCount + '</b>записей</span><span class="pstat"><b>' + (u.online ? "online" : "—") + "</b>статус</span></div>" +
+      '<div class="profile-rel"><span class="profile-rel-label">Статус отношений:</span> ' + (relationshipInfo(u.relationship).value
+        ? relationshipBadge(u.relationship)
+        : '<span class="small muted">' + (d.isSelf ? 'не указан — выберите в «Редактировать профиль»' : "не указан") + "</span>") + "</div>" +
       (u.bio ? '<p class="profile-bio">' + esc(u.bio) + "</p>" : (d.isSelf ? '<p class="profile-bio muted">Расскажите о себе в «Редактировать профиль» — это увидят друзья.</p>' : "")) +
       '<div class="card-head" style="border-top:1px solid var(--line);border-bottom:0;padding-bottom:6px"><h3>Друзья (' + d.friendsCount + ")</h3></div>" + friendsBlock +
     "</div>" +
@@ -839,6 +865,9 @@
       body = '<form id="edit-form" data-form="edit" novalidate>' +
         '<div class="field"><label for="e-name">Имя и фамилия</label><input id="e-name" name="name" maxlength="40" value="' + esc(d.name || "") + '"></div>' +
         '<div class="field"><label for="e-city">Город</label><input id="e-city" name="city" maxlength="60" value="' + esc(d.city || "") + '"></div>' +
+        '<div class="field"><label for="e-rel">Статус отношений</label><select id="e-rel" name="relationship">' + RELATIONSHIP_OPTIONS.map(function (o) {
+          return '<option value="' + esc(o.value) + '"' + ((d.relationship || "") === o.value ? " selected" : "") + ">" + esc(o.label) + "</option>";
+        }).join("") + "</select></div>" +
         '<div class="field"><label for="e-bio">О себе</label><textarea id="e-bio" name="bio" rows="4" maxlength="300" placeholder="Пара слов о себе">' + esc(d.bio || "") + "</textarea></div>" +
         '<p class="form-err" id="modal-err" role="alert">' + esc(modal.error || "") + "</p>" +
         '<div class="modal-foot"><button type="button" class="btn btn-ghost" data-action="close-modal">Отмена</button><button type="submit" class="btn">Сохранить</button></div>' +
@@ -920,7 +949,7 @@
     if (action === "open-conversation") { S.activeChat = String(id); S.param = ""; S.threadError = ""; S.threadDraft = ""; location.hash = "#/messages/" + id; return; }
     if (action === "open-chat") { S.activeChat = String(id); S.param = ""; go("#/messages/" + id); return; }
     if (action === "start-chat") { if (href) return; S.activeChat = String(id); S.param = ""; go("#/messages/" + id); return; }
-    if (action === "edit-profile") { openModal("edit", { name: S.user.name, city: S.user.city || "", bio: S.user.bio || "" }); return; }
+    if (action === "edit-profile") { openModal("edit", { name: S.user.name, city: S.user.city || "", relationship: S.user.relationship || "", bio: S.user.bio || "" }); return; }
     if (action === "edit-avatar") { openModal("avatar", { preview: S.user.avatar || "", url: "" }); return; }
     if (action === "close-modal") { closeModal(); return; }
     if (action === "confirm-yes") {
@@ -1212,10 +1241,11 @@
     var name = (f.name.value || "").replace(/\s+/g, " ").trim();
     var city = (f.city.value || "").replace(/\s+/g, " ").trim();
     var bio = (f.bio.value || "").trim();
+    var relationship = (f.relationship && f.relationship.value) || "";
     var errEl = $("#modal-err");
     var err = name.length < 2 ? "Имя должно быть не короче 2 символов." : (city.length > 60 ? "Город — максимум 60 символов." : (bio.length > 300 ? "О себе — максимум 300 символов." : ""));
     if (err) { modal.error = err; errEl.textContent = err; (name.length < 2 ? f.name : (city.length > 60 ? f.city : f.bio)).focus(); return; }
-    api("PATCH", "/api/me", { name: name, city: city, bio: bio }).then(function (d) {
+    api("PATCH", "/api/me", { name: name, city: city, relationship: relationship, bio: bio }).then(function (d) {
       S.user = d.user; closeModal(); toast("Профиль обновлён");
       refreshSummary();
       if (S.route === "profile") loadProfile(); else render();

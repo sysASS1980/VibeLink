@@ -385,6 +385,13 @@ img { max-width: 100%; }
 .profile-stats { display: flex; gap: 18px; padding: 0 16px 14px; flex-wrap: wrap; }
 .pstat { font-size: 12.5px; color: var(--muted); }
 .pstat b { display: block; font-size: 18px; color: #1c3f79; line-height: 1.2; }
+.profile-rel { padding: 0 16px 12px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.profile-rel-label { color: #4a5464; font-weight: 600; }
+.relb { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 10px; font-size: 12px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.relb-interested { background: #e4f6ea; color: #1f7a42; }
+.relb-not_interested { background: #eef2f8; color: #51607a; }
+.relb-taken { background: #fdeaf1; color: #a12556; }
+.ucard .uc-rel { display: block; margin-top: 2px; }
 .profile-bio { margin: 0; padding: 0 16px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .profile-friends { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 14px; }
 .pfriend { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 3px; border: 1px solid var(--line); border-radius: 16px; font-size: 12.5px; color: #2a3b57; font-weight: 600; }
