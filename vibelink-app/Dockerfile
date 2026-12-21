@@ -10,7 +10,7 @@ COPY server.js index.js ./
 COPY public ./public
 
 # Папка для файла базы данных. На хостинге подключите сюда постоянный диск (Volume) с путём /data.
-RUN mkdir -p /data && chown -R node:node /app /data
+RUN mkdir -p /data
 
 ENV PORT=3210 \
     HOST=0.0.0.0 \
@@ -18,7 +18,8 @@ ENV PORT=3210 \
     VIBELINK_NO_OPEN=1 \
     TRUST_PROXY=1
 
-USER node
+# Контейнер работает от root: смонтированный том /data может принадлежать root,
+# и пользователь node не смог бы создать в нём файл базы данных.
 EXPOSE 3210
 # Постоянный диск подключается в панели хостинга (Railway Volumes, Render Disks): путь /data.
 
