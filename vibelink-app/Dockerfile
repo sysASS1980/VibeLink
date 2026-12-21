@@ -20,6 +20,6 @@ ENV PORT=3210 \
 
 USER node
 EXPOSE 3210
-VOLUME ["/data"]
+# Постоянный диск подключается в панели хостинга (Railway Volumes, Render Disks): путь /data.
 
 CMD ["node", "server.js"]
